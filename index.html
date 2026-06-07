@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elite em 30 Dias | Transforme Sua Vida</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" /><link href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.1.0/index.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/@fontsource-variable/playfair-display@5.1.0/index.min.css" rel="stylesheet" /><style>
+    :root {
+      --black: #0a0a0a;
+      --black-soft: #141414;
+      --black-card: #1a1a1a;
+      --gold-1: #bf953f;
+      --gold-2: #fcf6ba;
+      --gold-3: #b38728;
+      --gold-4: #fbf5b7;
+      --gold-5: #aa771c;
+      --text-primary: #ffffff;
+      --text-secondary: #b0b0b0;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter Variable', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--black);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }.bg-gradient {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse at 20% 20%, rgba(191, 149, 63, 0.08) 0%, transparent 50%),
+                  radial-gradient(ellipse at 80% 80%, rgba(191, 149, 63, 0.06) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }.gold-text {
+      background: linear-gradient(
+        110deg,
+        var(--gold-1) 0%,
+        var(--gold-2) 20%,
+        var(--gold-3) 40%,
+        var(--gold-4) 60%,
+        var(--gold-5) 80%,
+        var(--gold-1) 100%
+      );
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: goldShine 3s ease-in-out infinite;
+    }
+
+    @keyframes goldShine {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .light-sweep {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .light-sweep::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.4) 50%, transparent 100%);
+      transform: skewX(-20deg);
+      animation: lightSweep 4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes lightSweep {
+      0%, 100% { left: -100%; }
+      40%, 60% { left: 150%; }
+    }section {
+      padding: 80px 0;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: var(--transition);
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 0 80px;
+      position: relative;
+    }
+
+    .hero-content {
+      text-align: center;
+      max-width: 800px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 20px;
+      background: rgba(191, 149, 63, 0.1);
+      border: 1px solid var(--gold-1);
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-2);
+      margin-bottom: 24px;
+      animation: pulse 2s infinite;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .badge::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent 0%, rgba(252, 246, 186, 0.3) 50%, transparent 100%);
+      transform: skewX(-20deg);
+      animation: lightSweep 3s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(191, 149, 63, 0.4); }
+      50% { box-shadow: 0 0 0 10px rgba(191, 149, 63, 0); }
+    }
+
+    .headline {
+      font-family: 'Playfair Display Variable', serif;
+      font-size: clamp(36px, 6vw, 56px);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+
+    .headline span {
+      display: block;
+    }
+
+    .subheadline {
+      font-size: clamp(16px, 2.5vw, 20px);
+      color: var(--text-secondary);
+      margin-bottom: 40px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }.cta-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 18px 48px;
+      background: linear-gradient(
+        110deg,
+        var(--gold-1) 0%,
+        var(--gold-2) 20%,
+        var(--gold-3) 40%,
+        var(--gold-4) 60%,
+        var(--gold-5) 80%,
+        var(--gold-1) 100%
+      );
+      background-size: 200% 100%;
+      color: var(--black);
+      font-size: 18px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-decoration: none;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      animation: goldShine 3s ease-in-out infinite;
+    }
+
+    .cta-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.5) 50%, transparent 100%);
+      transform: skewX(-20deg);
+      animation: lightSweep 4s ease-in-out infinite;
+      animation-delay: 0.5s;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 40px rgba(191, 149, 63, 0.4);
+    }
+
+    .cta-button:active {
+      transform: translateY(-1px);
+    }
+
+    .cta-subtext {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 16px;
+    }
+
+    .cta-subtext strong {
+      background: linear-gradient(
+        110deg,
+        var(--gold-1) 0%,
+        var(--gold-2) 20%,
+        var(--gold-3) 40%,
+        var(--gold-4) 60%,
+        var(--gold-5) 80%,
+        var(--gold-1) 100%
+      );
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: goldShine 3s ease-in-out infinite;
+    }.section-title {
+      font-family: 'Playfair Display Variable', serif;
+      font-size: clamp(28px, 4vw, 40px);
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 18px;
+      margin-bottom: 48px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .problem-card {
+      background: var(--black-card);
+      border: 1px solid rgba(191, 149, 63, 0.2);
+      border-radius: 12px;
+      padding: 32px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .problem-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, var(--gold-1) 0%, var(--gold-2) 20%, var(--gold-3) 40%, var(--gold-4) 60%, var(--gold-5) 80%, var(--gold-1) 100%);
+      background-size: 200% 100%;
+      border-radius: 12px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: -1;
+      animation: goldShine 3s ease-in-out infinite;
+    }
+
+    .problem-card:hover {
+      transform: translateY(-5px);
+    }
+    .problem-card:hover::before {
+      opacity: 1;
+    }
+
+    .problem-card:hover {
+      border-color: transparent;
+    }
+
+    .problem-icon {
+      font-size: 32px;
+      margin-bottom: 16px;
+    }
+
+    .problem-card h3 {
+      font-size: 20px;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    .problem-card p {
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    .solution-container {
+      background: linear-gradient(135deg, var(--black-card) 0%, rgba(191, 149, 63, 0.05) 100%);
+      border-radius: 20px;
+      padding: 48px;
+      border: 2px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .solution-container::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      background: linear-gradient(110deg, var(--gold-1) 0%, var(--gold-2) 20%, var(--gold-3) 40%, var(--gold-4) 60%, var(--gold-5) 80%, var(--gold-1) 100%);
+      background-size: 200% 100%;
+      border-radius: 20px;
+      z-index: -1;
+      animation: goldShine 3s ease-in-out infinite;
+    }
+
+    .solution-container::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 50%;      height: 100%;
+      background: linear-gradient(90deg, transparent 0%, rgba(252, 246, 186, 0.1) 50%, transparent 100%);
+      transform: skewX(-20deg);
+      animation: lightSweep 5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .solution-features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+      margin-top: 32px;
+    }
+
+    .solution-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .feature-check {
+      width: 28px;
+      height: 28px;
+      background: linear-gradient(110deg, var(--gold-1) 0%, var(--gold-2) 20%, var(--gold-3) 40%, var(--gold-4) 60%, var(--gold-5) 80%, var(--gold-1) 100%);
+      background-size: 200% 100%;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 14px;
+      color: var(--black);
+      font-weight: 700;
+      animation: goldShine 3s ease-in-out infinite;
+    }
+
+    .solution-feature h4 {
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+
+    .solution-feature p {
+      color: var(--text-secondary);
+      font-size: 14px;
+    }.pwa-section {
+      background: var(--black-soft);
+    }
+
+    .pwa-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .pwa-content h2 {
+      font-family: 'Playfair Display Variable', serif;
+      font-size: 32px;
+      margin-bottom: 24px;
+    }
+
+    .pwa-content p {
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+      font-size: 16px;
+    }
+
+    .pwa-content strong {
+      background: linear-gradient(110deg, var(--gold-1) 0%, var(--gold-2) 20%, var(--gold-3) 40%, var(--gold-4) 60%, var(--gold-5) 80%, var(--gold-1) 100%);
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: goldShine 3s ease-in-out infinite;
+    }
+
+    .pwa-benefits {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .pwa-benefit {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      background: var(--black-card);
+      border-radius: 8px;
+      border-left: 3px solid var(--gold-1);
+      position: relative;
+      overflow: hidden;
+    }
+    .pwa-benefit::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--gold-1) 0%, var(--gold-2) 25%, var(--gold-3) 50%, var(--gold-4) 75%, var(--gold-5) 100%);
+      animation: goldShineVertical 3s ease-in-out infinite;
+    }
+
+    @keyframes goldShineVertical {
+      0%, 100% { background-position: 0% 0%; }
+      50% { background-position: 0% 100%; }
+    }
+
+    .pwa-benefit-icon {
+      font-size: 24px;
+    }
+
+    .pwa-benefit-text {
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .pwa-visual {
+      position: relative;
+    }
+
+    .phone-mockup {
+      width: 280px;
+      height: 560px;
+      border: 3px solid var(--gold-1);
+      border-radius: 40px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(110deg, var(--gold-1) 0%, var(--gold-2) 20%, var(--gold-3) 40%, var(--gold-4) 60%, var(--gold-5) 80%, var(--gold-1) 100%);
+      background-size: 200% 100%;
+      animation: goldShine 3s ease-in-out infinite;
+      padding: 3px;
+    }
+
+    .phone-inner {
+      width: 100%;
+      height: 100%;
+      background: var(--black);
+      border-radius: 37px;
+      overflow: hidden;
+    }
+    .phone-notch {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 25px;
+      background: var(--black);
+      border-bottom-left-radius: 12px;
+      border-bottom-right-radius: 12px;
+      z-index: 10;
+    }
+
+    .phone-screen {
+      padding: 60px 20px 20px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, var(--black) 0%, var(--black-card) 100%);
+    }
+
+    .app-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(110deg, var(--gold-1) 0%, var(--gold-2) 20%, var(--gold-3) 40%, var(--gold-4) 60%, var(--gold-5) 80%, var(--gold-1) 100%);
+      background-size: 200% 100%;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 30px rgba(191, 149, 63, 0.4);
+      animation: goldShine 3s ease-in-out infinite;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .app-icon::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.4) 50%, transparent 100%);
+      transform: skewX(-20deg);      animation: lightSweep 3s ease-in-out infinite;
+    }
+
+    .app-name {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .app-tag {
+      font-size: 12px;
+      color: var(--gold-2);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }.bonus-section {
+      background: linear-gradient(180deg, var(--black-soft) 0%, var(--black) 100%);
+    }
+
+    .bonus-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .bonus-card {
+      background: var(--black-card);
+      border: 2px solid transparent;
+      border-radius: 16px;
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .bonus-card::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      background: linear-gradient(110deg, var(--gold-1) 0%, var(--gold-2) 20%, var(--gold-3) 40%, var(--gold-4) 60%, var(--gold-5) 80%, var(--gold-1) 100%);
+      background-size: 200% 100%;
+      border-radius: 16px;
+      z-index: -1;
+      animation: goldShine 3s ease-in-out infinite;
+    }
+
+    .bonus-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent 0%, rgba(252, 246, 186, 0.1) 50%, transparent 100%);
+      transform: skewX(-20deg);
+      animation: lightSweep 4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .bonus-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .bonus-badge {
+      position: absolute;      top: 16px;
+      right: 16px;
+      background: linear-gradient(110deg, var(--gold-1) 0%, var(--gold-2) 20%, var(--gold-3) 40%, var(--gold-4) 60%, var(--gold-5) 80%, var(--gold-1) 100%);
+      background-size: 200% 100%;
+      color: var(--black);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      animation: goldShine 3s ease-in-out infinite;
+    }
+
+    .bonus-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(110deg, var(--gold-1) 0%, var(--gold-2) 20%, var(--gold-3) 40%, var(--gold-4) 60%, var(--gold-5) 80%, var(--gold-1) 100%);
+      background-size: 200% 100%;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 20px;
+      animation: goldShine 3s ease-in-out infinite;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bonus-icon::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.4) 50%, transparent 100%);
+      transform: skewX(-20deg);
+      animation: lightSweep 3s ease-in-out infinite;
+    }
+
+    .bonus-card h3 {
+      font-size: 20px;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    .bonus-card p {
+      color: var(--text-secondary);      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .bonus-free-tag {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(191, 149, 63, 0.2);
+      text-align: center;
+    }
+
+    .bonus-free-tag span {
+      display: inline-block;
+      background: rgba(191, 149, 63, 0.15);
+      color: var(--gold-2);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .bonus-total {
+      text-align: center;
+      margin-top: 40px;
+      padding: 24px;
+      background: rgba(191, 149, 63, 0.05);
+      border-radius: 12px;
+      border: 1px solid rgba(191, 149, 63, 0.2);
+    }
+
+    .bonus-total-text {
+      font-size: 16px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .bonus-total-value {
+      font-size: 32px;
+      font-weight: 700;
+      background: linear-gradient(110deg, var(--gold-1) 0%, var(--gold-2) 20%, var(--gold-3) 40%, var(--gold-4) 60%, var(--gold-5) 80%, var(--gold-1) 100%);
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: goldShine 3s ease-in-out infinite;
+    }.offer-section {
+      background: linear-gradient(180deg, var(--black) 0%, var(--black-soft) 100%);
+    }
+
+    .offer-card {
+      background: var(--black-card);
+      border: 2px solid transparent;
+      border-radius: 20px;
+      padding: 48px;
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .offer-card::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      background: linear-gradient(110deg, var(--gold-1) 0%, var(--gold-2) 20%, var(--gold-3) 40%, var(--gold-4) 60%, var(--gold-5) 80%, var(--gold-1) 100%);
+      background-size: 200% 100%;
+      border-radius: 20px;
+      z-index: -1;
+      animation: goldShine 3s ease-in-out infinite;
+    }
+
+    .offer-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent 0%, rgba(252, 246, 186, 0.1) 50%, transparent 100%);
+      transform: skewX(-20deg);
+      animation: lightSweep 4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .offer-card .badge-offer {
+      position: absolute;
+      top: 20px;
+      right: -35px;
+      background: linear-gradient(110deg, var(--gold-1) 0%, var(--gold-2) 20%, var(--gold-3) 40%, var(--gold-4) 60%, var(--gold-5) 80%, var(--gold-1) 100%);
+      background-size: 200% 100%;
+      color: var(--black);
+      padding: 6px 40px;
+      font-size: 11px;
+      font-weight: 700;      text-transform: uppercase;
+      letter-spacing: 1px;
+      transform: rotate(45deg);
+      animation: goldShine 3s ease-in-out infinite;
+    }
+
+    .price-anchor {
+      font-size: 16px;
+      color: var(--text-secondary);
+      text-decoration: line-through;
+      margin-bottom: 8px;
+    }
+
+    .price-current {
+      font-size: 64px;
+      font-weight: 700;
+      background: linear-gradient(110deg, var(--gold-1) 0%, var(--gold-2) 20%, var(--gold-3) 40%, var(--gold-4) 60%, var(--gold-5) 80%, var(--gold-1) 100%);
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+      animation: goldShine 3s ease-in-out infinite;
+    }
+
+    .price-current span {
+      font-size: 24px;
+    }
+
+    .price-type {
+      font-size: 16px;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+
+    .comparison {
+      background: rgba(191, 149, 63, 0.1);
+      border-radius: 12px;
+      padding: 20px;
+      margin: 24px 0;
+      border: 1px solid rgba(191, 149, 63, 0.2);
+    }
+
+    .comparison-text {
+      font-size: 15px;
+      color: var(--text-primary);
+    }
+
+    .comparison-text strong {
+      background: linear-gradient(110deg, var(--gold-1) 0%, var(--gold-2) 20%, var(--gold-3) 40%, var(--gold-4) 60%, var(--gold-5) 80%, var(--gold-1) 100%);      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: goldShine 3s ease-in-out infinite;
+    }
+
+    .offer-features {
+      text-align: left;
+      margin: 32px 0;
+    }
+
+    .offer-feature {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(191, 149, 63, 0.1);
+    }
+
+    .offer-feature:last-child {
+      border-bottom: none;
+    }
+
+    .offer-feature-icon {
+      color: var(--gold-2);
+      font-size: 18px;
+    }.faq-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: var(--black-card);
+      border: 1px solid rgba(191, 149, 63, 0.2);
+      border-radius: 12px;
+      margin-bottom: 16px;
+      overflow: hidden;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .faq-item::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, var(--gold-1) 0%, var(--gold-2) 20%, var(--gold-3) 40%, var(--gold-4) 60%, var(--gold-5) 80%, var(--gold-1) 100%);
+      background-size: 200% 100%;
+      border-radius: 12px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: -1;
+      animation: goldShine 3s ease-in-out infinite;
+    }
+
+    .faq-item:hover {
+      border-color: transparent;
+    }
+
+    .faq-item:hover::before {
+      opacity: 1;
+    }
+
+    .faq-item.active::before {
+      opacity: 1;
+    }
+
+    .faq-item.active {
+      border-color: transparent;
+    }
+
+    .faq-question {
+      padding: 24px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 17px;
+      font-weight: 500;
+      transition: var(--transition);
+      position: relative;
+      z-index: 1;
+    }
+
+    .faq-question:hover {
+      color: var(--gold-2);
+    }
+
+    .faq-icon {
+      font-size: 20px;
+      transition: var(--transition);
+    }
+
+    .faq-item.active .faq-icon {
+      transform: rotate(45deg);
+      color: var(--gold-2);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      position: relative;
+      z-index: 1;
+      background: var(--black-card);
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 500px;
+    }
+
+    .faq-answer-content {
+      padding: 0 24px 24px;
+      color: var(--text-secondary);
+      font-size: 15px;
+      line-height: 1.7;
+    }.footer {
+      background: var(--black-soft);
+      padding: 48px 0;
+      text-align: center;
+      border-top: 1px solid rgba(191, 149, 63, 0.1);
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display Variable', serif;
+      font-size: 24px;
+      margin-bottom: 16px;
+      background: linear-gradient(110deg, var(--gold-1) 0%, var(--gold-2) 20%, var(--gold-3) 40%, var(--gold-4) 60%, var(--gold-5) 80%, var(--gold-1) 100%);
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: goldShine 3s ease-in-out infinite;
+    }
+
+    .footer-text {
+      color: var(--text-secondary);
+      font-size: 14px;
+      max-width: 500px;
+      margin: 0 auto 24px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14px;
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--gold-2);
+    }
+
+    @media (max-width: 768px) {
+      .hero { padding: 100px 0 60px; }
+      section { padding: 60px 0; }
+      .pwa-container { grid-template-columns: 1fr; gap: 32px; }
+      .pwa-visual { order: -1; }
+      .phone-mockup { width: 240px; height: 480px; }
+      .offer-card { padding: 32px 24px; }
+      .price-current { font-size: 48px; }
+      .cta-button { padding: 16px 32px; font-size: 16px; }
+      .solution-container { padding: 32px 24px; }
+      .bonus-grid { grid-template-columns: 1fr; }
+      .bonus-total-value { font-size: 26px; }
+    }
+  </style>
+</head><body>
+  <div class="bg-gradient"></div>
+
+  <section class="hero" id="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="badge">🔥 Clube Exclusivo</div>
+        <h1 class="headline">
+          <span>Torne-se <span class="gold-text">ELITE</span></span>
+          <span>em Apenas <span class="gold-text">30 Dias</span></span>
+        </h1>
+        <p class="subheadline">
+          Esqueça a procrastinação. Tenha acesso imediato ao método de alta performance direto no seu celular. 
+          Sem cursos caros. Sem complicação. Apenas resultados.
+        </p>
+        <a href="https://pay.sunize.com.br/rMCLhmGN" class="cta-button light-sweep" id="cta-hero">
+          <span>🚀 QUERO SER ELITE AGORA</span>
+        </a>
+        <p class="cta-subtext">
+          🔒 Acesso vitalício + Bônus Grátis por apenas <strong>R$ 27,00</strong>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="problem">
+    <div class="container">
+      <h2 class="section-title">O <span class="gold-text">Problema</span> que Ninguém Fala</h2>
+      <p class="section-subtitle">Você não está sozinho. Milhares de pessoas travam na mesma armadilha todos os dias.</p>
+      <div class="problem-grid">
+        <div class="problem-card">
+          <div class="problem-icon">💸</div>
+          <h3>Cursos Caros que Não Funcionam</h3>
+          <p>Você já gastou R$ 497, R$ 997 ou mais em cursos intermináveis? A verdade é que 97% das pessoas nunca terminam. Informação demais, ação de menos.</p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">⏰</div>
+          <h3>Procrastinação Crônica</h3>
+          <p>Você sabe o que precisa fazer, mas nunca faz. O dia passa, a semana acaba, e você continua no mesmo lugar. A frustração só aumenta.</p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">📱</div>
+          <h3>Apps Pesados e Complicados</h3>
+          <p>Aplicativos que ocupam memória, exigem cadastro infinito e você abandona em 3 dias. A tecnologia deveria ajudar, não atrapalhar.</p>
+        </div>
+      </div>
+    </div>
+  </section><section id="solution">
+    <div class="container">
+      <h2 class="section-title">A <span class="gold-text">Solução</span> Definitiva</h2>
+      <p class="section-subtitle">Conheça o método que está transformando vidas em apenas 30 dias.</p>
+      <div class="solution-container">
+        <p style="font-size: 18px; color: var(--text-secondary); text-align: center; max-width: 700px; margin: 0 auto 32px;">
+          O <strong class="gold-text">Elite em 30 Dias</strong> não é mais um curso. É um sistema prático de micro-ações diárias que se encaixa na sua rotina e cria hábitos inquebráveis. Sem teoria inútil. Apenas o que funciona.
+        </p>
+        <div class="solution-features">
+          <div class="solution-feature">
+            <div class="feature-check">✓</div>
+            <div><h4>Missões Diárias de 5 Minutos</h4><p>Ações rápidas e objetivas que você consegue fazer mesmo nos dias mais corridos.</p></div>
+          </div>
+          <div class="solution-feature">
+            <div class="feature-check">✓</div>
+            <div><h4>Progresso Visível</h4><p>Acompanhe sua evolução dia após dia e veja sua transformação acontecer.</p></div>
+          </div>
+          <div class="solution-feature">
+            <div class="feature-check">✓</div>
+            <div><h4>Método Baseado em Ciência</h4><p>Técnicas comprovadas de neurociência e psicologia comportamental.</p></div>
+          </div>
+          <div class="solution-feature">
+            <div class="feature-check">✓</div>
+            <div><h4>Sem Enrolação</h4><p>Conteúdo direto ao ponto. Você acessa, executa e evolui. Simples assim.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pwa-section" id="pwa">
+    <div class="container">
+      <div class="pwa-container">
+        <div class="pwa-content">
+          <h2>O Diferencial <span class="gold-text">Técnico</span></h2>
+          <p>Esqueça lojas de aplicativos. O <strong>Elite em 30 Dias</strong> é um PWA Nativo — a tecnologia mais moderna do mercado.</p>
+          <p>Com um único clique, você instala o app diretamente na tela inicial do seu celular. Sem ocupar memória. Sem burocracia. Funciona em qualquer dispositivo.</p>
+          <div class="pwa-benefits">
+            <div class="pwa-benefit"><div class="pwa-benefit-icon">⚡</div><div class="pwa-benefit-text">Carregamento instantâneo — mais rápido que apps tradicionais</div></div>
+            <div class="pwa-benefit"><div class="pwa-benefit-icon">💾</div><div class="pwa-benefit-text">Zero consumo de memória — não pesa no seu celular</div></div>
+            <div class="pwa-benefit"><div class="pwa-benefit-icon">🔒</div><div class="pwa-benefit-text">Segurança máxima — seus dados sempre protegidos</div></div>
+            <div class="pwa-benefit"><div class="pwa-benefit-icon">📲</div><div class="pwa-benefit-text">Funciona em Android e iOS — compatibilidade total</div></div>
+          </div>
+        </div>
+        <div class="pwa-visual">
+          <div class="phone-mockup">
+            <div class="phone-inner">
+              <div class="phone-notch"></div>
+              <div class="phone-screen">
+                <div class="app-icon">👑</div>
+                <div class="app-name">Elite em 30 Dias</div>
+                <div class="app-tag">PWA Nativo</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bonus-section" id="bonus">
+    <div class="container">
+      <h2 class="section-title">🎁 <span class="gold-text">Bônus 100% Grátis</span></h2>
+      <p class="section-subtitle">Ao garantir seu acesso hoje, você recebe estes presentes especiais SEM CUSTO ADICIONAL.</p>
+      <div class="bonus-grid">
+        <div class="bonus-card">
+          <div class="bonus-badge">100% GRÁTIS</div>
+          <div class="bonus-icon">💬</div>
+          <h3>Grupo VIP no WhatsApp</h3>
+          <p>Acesso ao nosso grupo exclusivo de membros Elite. Networking de alto nível, suporte direto e motivação diária.</p>
+          <div class="bonus-free-tag"><span>🎁 Bônus Grátis Incluso</span></div>
+        </div>
+        <div class="bonus-card">
+          <div class="bonus-badge">100% GRÁTIS</div>
+          <div class="bonus-icon">📚</div>
+          <h3>Ebook Mensal de Desenvolvimento</h3>
+          <p>Todo mês você recebe um ebook exclusivo com técnicas avançadas de desenvolvimento pessoal e alta performance.</p>
+          <div class="bonus-free-tag"><span>🎁 Bônus Grátis Incluso</span></div>
+        </div>
+        <div class="bonus-card">
+          <div class="bonus-badge">100% GRÁTIS</div>
+          <div class="bonus-icon">✨</div>
+          <h3>Atualizações Mensais Gratuitas</h3>
+          <p>Você recebe todas as novas missões, funcionalidades e melhorias do app automaticamente, sem pagar nada a mais.</p>
+          <div class="bonus-free-tag"><span>🎁 Bônus Grátis Incluso</span></div>
+        </div>
+      </div>
+      <div class="bonus-total">
+        <p class="bonus-total-text">Todos os bônus são:</p>
+        <div class="bonus-total-value">100% GRÁTIS</div>
+        <p style="margin-top: 12px; font-size: 14px; color: var(--gold-2);">🔥 Incluídos automaticamente ao garantir o acesso hoje!</p>
+      </div>
+    </div>
+  </section><section class="offer-section" id="offer">
+    <div class="container">
+      <h2 class="section-title">Sua <span class="gold-text">Oferta</span> Exclusiva</h2>
+      <p class="section-subtitle">Acesso vitalício + todos os bônus grátis por um preço que não vai durar.</p>
+      <div class="offer-card">
+        <div class="badge-offer">Oferta Exclusiva</div>
+        <div class="price-anchor">De R$ 197,00</div>
+        <div class="price-current"><span>R$</span> 27,00</div>
+        <div class="price-type">Pagamento único • Acesso vitalício • Bônus 100% grátis</div>
+        <div class="comparison">
+          <p class="comparison-text">🍕 Custa <strong>menos que uma pizza</strong> para transformar sua vida e receber bônus vitalícios de graça.</p>
+        </div>
+        <div class="offer-features">
+          <div class="offer-feature"><span class="offer-feature-icon">✓</span><span>Acesso imediato ao Elite em 30 Dias</span></div>
+          <div class="offer-feature"><span class="offer-feature-icon">✓</span><span>App PWA Nativo na tela do seu celular</span></div>
+          <div class="offer-feature"><span class="offer-feature-icon">✓</span><span>30 missões diárias de alta performance</span></div>
+          <div class="offer-feature"><span class="offer-feature-icon">🎁</span><span>Bônus Grátis: Grupo VIP no WhatsApp</span></div>
+          <div class="offer-feature"><span class="offer-feature-icon">🎁</span><span>Bônus Grátis: Ebook mensal de desenvolvimento</span></div>
+          <div class="offer-feature"><span class="offer-feature-icon">🎁</span><span>Bônus Grátis: Atualizações mensais vitalícias</span></div>
+          <div class="offer-feature"><span class="offer-feature-icon">✓</span><span>Garantia incondicional de 7 dias</span></div>
+        </div>
+        <a href="https://pay.sunize.com.br/rMCLhmGN" class="cta-button light-sweep" id="cta-offer">
+          <span>🔥 GARANTIR TUDO AGORA</span>
+        </a>
+        <p class="cta-subtext">⏰ Oferta por tempo limitado • Bônus 100% grátis inclusos</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <h2 class="section-title">Perguntas <span class="gold-text">Frequentes</span></h2>
+      <p class="section-subtitle">Tire todas as suas dúvidas antes de entrar para o clube.</p>
+      <div class="faq-container">
+        <div class="faq-item">
+          <div class="faq-question"><span>Preciso baixar na Play Store ou App Store?</span><span class="faq-icon">+</span></div>
+          <div class="faq-answer"><div class="faq-answer-content">Não! O Elite em 30 Dias é um PWA Nativo. Após a compra, você recebe um link exclusivo. Basta clicar e adicionar à tela inicial do seu celular. Sem lojas, sem cadastro complexo, sem ocupar memória.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question"><span>Os bônus são realmente grátis?</span><span class="faq-icon">+</span></div>
+          <div class="faq-answer"><div class="faq-answer-content">Sim, 100% grátis! Ao garantir o acesso por R$ 27, você recebe automaticamente o Grupo VIP no WhatsApp, os ebooks mensais e todas as atualizações futuras sem pagar nada a mais.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question"><span>Como recebo os bônus?</span><span class="faq-icon">+</span></div>
+          <div class="faq-answer"><div class="faq-answer-content">Imediatamente após a compra, você recebe no seu e-mail o link de acesso ao app, o convite para o Grupo VIP no WhatsApp e as instruções para receber os ebooks e atualizações mensais.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question"><span>Por que é tão barato?</span><span class="faq-icon">+</span></div>
+          <div class="faq-answer"><div class="faq-answer-content">Nossa missão é democratizar o acesso à alta performance. Cobramos R$ 27 para remover qualquer barreira financeira. É uma oferta de lançamento — o valor pode subir a qualquer momento.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question"><span>Como recebo o acesso?</span><span class="faq-icon">+</span></div>
+          <div class="faq-answer"><div class="faq-answer-content">Imediatamente após a confirmação do pagamento, você recebe um e-mail com seu link de acesso exclusivo. Clique no link, adicione o app à tela inicial e comece sua jornada no mesmo instante.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question"><span>Funciona no iPhone e Android?</span><span class="faq-icon">+</span></div>
+          <div class="faq-answer"><div class="faq-answer-content">Sim! O PWA Nativo funciona perfeitamente em qualquer dispositivo: iPhone, Android, tablet ou computador. A experiência é otimizada para cada plataforma.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question"><span>E se eu não gostar?</span><span class="faq-icon">+</span></div>
+          <div class="faq-answer"><div class="faq-answer-content">Você tem 7 dias de garantia incondicional. Se por qualquer motivo não ficar satisfeito, basta solicitar o reembolso e devolvemos 100% do seu dinheiro. Sem perguntas, sem burocracia.</div></div>
+        </div>
+      </div>
+    </div>
+  </section><section id="final-cta">
+    <div class="container">
+      <div style="text-align: center; max-width: 700px; margin: 0 auto;">
+        <h2 class="section-title">Sua Nova Vida Começa <span class="gold-text">Agora</span></h2>
+        <p class="section-subtitle" style="margin-bottom: 32px;">
+          Em 30 dias, você pode continuar exatamente onde está... ou pode se tornar a versão ELITE de si mesmo com todos os bônus grátis. A escolha é sua.
+        </p>
+        <a href="https://pay.sunize.com.br/rMCLhmGN" class="cta-button light-sweep" id="cta-final">
+          <span>👑 QUERO ELITE + BÔNUS GRÁTIS</span>
+        </a>
+        <p class="cta-subtext">🔒 Pagamento seguro • Garantia de 7 dias • Acesso imediato + Bônus 100% grátis</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-logo">Elite em 30 Dias</div>
+      <p class="footer-text">Transforme sua vida com micro-ações diárias. Junte-se ao clube exclusivo de pessoas que decidiram parar de procrastinar e começar a evoluir.</p>
+      <div class="footer-links">
+        <a href="#hero">Início</a>
+        <a href="#problem">O Problema</a>
+        <a href="#solution">A Solução</a>
+        <a href="#bonus">Bônus Grátis</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <p style="margin-top: 24px; font-size: 12px; color: #666;">© 2026 Elite em 30 Dias. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('section').forEach(section => observer.observe(section));
+
+    document.querySelectorAll('.faq-question').forEach(question => {
+      question.addEventListener('click', () => {
+        const item = question.parentElement;
+        const isActive = item.classList.contains('active');
+        document.querySelectorAll('.faq-item').forEach(faq => faq.classList.remove('active'));
+        if (!isActive) item.classList.add('active');
+      });
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    document.querySelectorAll('.cta-button').forEach(btn => {
+      btn.addEventListener('click', function() {
+        this.style.transform = 'scale(0.98)';
+        setTimeout(() => { this.style.transform = ''; }, 100);
+      });
+    });
+  </script>
+</body>
+</html>
