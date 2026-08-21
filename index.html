@@ -1,592 +1,834 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PROTOCOLO ELITE SF — Sistema de Evolução Pessoal</title>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<style>
-:root {
-  --gold: #D4AF37; --gold-light: #F4E4BC; --gold-mid: #C5A028; --gold-dark: #8B6914; --gold-shine: #FFF8DC;
-  --black: #050505; --black-light: #0A0A0A; --black-card: #0D0D0D; --gray: #141414; --gray-light: #1E1E1E;
-  --text: #F0F0F0; --text-muted: #777777;
-}
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { font-family: 'Outfit', sans-serif; background-color: var(--black); color: var(--text); overflow-x: hidden; line-height: 1.6; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protocolo ELITE SF — A Evolução Pessoal Definitiva com IA</title>
+    <meta name="description" content="A única plataforma de Coaching Digital Adaptativo com IA. Deixe a Inteligência Artificial forjar sua disciplina e rotina em 30 dias.">
 
-.metallic-gold {
-  background: linear-gradient(135deg, #8B6914 0%, #D4AF37 20%, #FFF8DC 35%, #D4AF37 50%, #C5A028 65%, #FFF8DC 80%, #D4AF37 100%);
-  background-size: 200% 200%;
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-  animation: metallicShine 4s ease-in-out infinite;
-}
-@keyframes metallicShine { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 
-.shimmer { position: relative; overflow: hidden; }
-.shimmer::after {
-  content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
-  background: linear-gradient(45deg, transparent 40%, rgba(255,248,220,0.15) 50%, transparent 60%);
-  animation: shimmerSweep 3s ease-in-out infinite; pointer-events: none;
-}
-@keyframes shimmerSweep { 0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); } 100% { transform: translateX(100%) translateY(100%) rotate(45deg); } }
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        gold: { main: '#FFD700', dark: '#BF953F', light: '#FCF6BA' },
+                        zinc: { 850: '#1f1f22', 950: '#0a0a0c' }
+                    }
+                }
+            }
+        }
+    </script>
 
-#particles-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; opacity: 0.35; }
+    <style>
+        :root { --gold-main: #FFD700; --gold-dark: #BF953F; }
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: 'Inter', sans-serif; }
+        html { width: 100%; max-width: 100%; overflow-x: hidden; }
+        body { background-color: #050506; color: #fff; width: 100%; max-width: 100vw; overflow-x: hidden; }
 
-.navbar { position: fixed; top: 0; width: 100%; z-index: 1000; padding: 20px 40px; transition: all 0.4s ease; display: flex; justify-content: space-between; align-items: center; }
-.navbar.scrolled { background: rgba(5,5,5,0.95); backdrop-filter: blur(20px); padding: 15px 40px; border-bottom: 1px solid rgba(212,175,55,0.15); }
-.nav-logo { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.3rem; letter-spacing: 2px; }
-.nav-logo span { color: var(--text); }
-.nav-cta {
-  background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: var(--black); padding: 12px 28px;
-  border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 0.9rem;
-  transition: all 0.3s ease; border: none; cursor: pointer; position: relative; overflow: hidden;
-  box-shadow: 0 0 20px rgba(212,175,55,0.2);
-}
-.nav-cta:hover { transform: translateY(-2px); box-shadow: 0 0 30px rgba(212,175,55,0.4), 0 10px 30px rgba(212,175,55,0.2); }
+        .gold-text {
+            background: linear-gradient(90deg, #BF953F, #FCF6BA, #B38728, #FBF5B7, #BF953F);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+            animation: gold-shine 4s linear infinite;
+        }
 
-.hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; padding: 120px 20px 80px; overflow: hidden; }
-.hero-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(ellipse at 20% 50%, rgba(212,175,55,0.06) 0%, transparent 50%), radial-gradient(ellipse at 80% 20%, rgba(212,175,55,0.04) 0%, transparent 50%), radial-gradient(ellipse at 50% 100%, rgba(212,175,55,0.03) 0%, transparent 50%); z-index: 1; }
-.hero-glow { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 600px; height: 600px; background: radial-gradient(circle, rgba(212,175,55,0.08) 0%, transparent 60%); animation: glowPulse 4s ease-in-out infinite; pointer-events: none; z-index: 1; }
-@keyframes glowPulse { 0%,100% { opacity: 0.5; transform: translate(-50%,-50%) scale(1); } 50% { opacity: 0.8; transform: translate(-50%,-50%) scale(1.1); } }
-.hero-content { position: relative; z-index: 2; text-align: center; max-width: 900px; }
-.hero-badge { display: inline-block; padding: 8px 24px; border: 1px solid rgba(212,175,55,0.3); border-radius: 50px; font-size: 0.85rem; color: var(--gold); margin-bottom: 30px; letter-spacing: 3px; text-transform: uppercase; opacity: 0; transform: translateY(20px); }
-.hero-title { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.5rem,6vw,5rem); font-weight: 700; letter-spacing: 4px; margin-bottom: 20px; line-height: 1.1; opacity: 0; transform: translateY(30px); }
-.hero-headline { font-size: clamp(1.2rem,3vw,1.8rem); font-weight: 500; color: var(--text); margin-bottom: 20px; line-height: 1.4; opacity: 0; transform: translateY(30px); }
-.hero-subheadline { font-size: 1.1rem; color: var(--text-muted); max-width: 600px; margin: 0 auto 40px; line-height: 1.7; opacity: 0; transform: translateY(30px); }
-.hero-cta { display: inline-flex; align-items: center; gap: 12px; background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: var(--black); padding: 22px 52px; border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 1.1rem; transition: all 0.4s ease; border: none; cursor: pointer; position: relative; overflow: hidden; opacity: 0; transform: translateY(30px); box-shadow: 0 0 30px rgba(212,175,55,0.3); }
-.hero-cta::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); transition: left 0.8s ease; }
-.hero-cta:hover::before { left: 100%; }
-.hero-cta:hover { transform: translateY(-3px); box-shadow: 0 0 40px rgba(212,175,55,0.5), 0 15px 40px rgba(212,175,55,0.2); }
-.hero-cta i { transition: transform 0.3s ease; }
-.hero-cta:hover i { transform: translateX(5px); }
-.hero-security { margin-top: 24px; font-size: 0.9rem; color: var(--text-muted); opacity: 0; transform: translateY(20px); }
-.hero-security i { color: var(--gold); margin-right: 8px; }
+        .btn-gold {
+            background: linear-gradient(90deg, #B8860B, #FFD700, #FBF5B7, #FFD700, #B8860B);
+            background-size: 200% auto;
+            color: #000 !important;
+            font-weight: 900;
+            text-transform: uppercase;
+            border-radius: 12px;
+            animation: gold-shine 3s linear infinite;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
 
-.hero-visual { margin-top: 60px; position: relative; opacity: 0; transform: translateY(40px); }
-.phone-mockup { width: 280px; height: 560px; background: linear-gradient(145deg, #111, #080808); border-radius: 40px; border: 1px solid rgba(212,175,55,0.25); margin: 0 auto; position: relative; overflow: hidden; box-shadow: 0 0 60px rgba(212,175,55,0.08), 0 30px 60px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.05); }
-.phone-mockup::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(135deg, rgba(212,175,55,0.03), transparent 50%); pointer-events: none; z-index: 2; }
-.phone-screen { position: absolute; top: 20px; left: 20px; right: 20px; bottom: 20px; background: var(--black-card); border-radius: 30px; padding: 24px; display: flex; flex-direction: column; gap: 16px; border: 1px solid rgba(212,175,55,0.08); }
-.phone-header { display: flex; justify-content: space-between; align-items: center; }
-.phone-logo { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.8rem; }
-.phone-avatar { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), var(--gold-dark)); }
-.phone-card { background: var(--gray); border-radius: 16px; padding: 16px; border: 1px solid rgba(212,175,55,0.08); }
-.phone-card-title { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 8px; }
-.phone-progress { height: 6px; background: var(--black); border-radius: 3px; overflow: hidden; }
-.phone-progress-bar { height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold)); background-size: 200% 100%; border-radius: 3px; width: 75%; animation: progressShine 2s ease-in-out infinite; }
-@keyframes progressShine { 0% { background-position: 0% 0%; } 100% { background-position: 200% 0%; } }
-.phone-missions { display: flex; flex-direction: column; gap: 8px; }
-.phone-mission { display: flex; align-items: center; gap: 10px; font-size: 0.8rem; color: var(--text); }
-.phone-mission i { color: var(--gold); font-size: 0.7rem; }
+        .btn-gold:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+        }
 
-.floating-card { position: absolute; background: var(--black-card); border: 1px solid rgba(212,175,55,0.15); border-radius: 16px; padding: 16px 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.4), 0 0 20px rgba(212,175,55,0.05); animation: float 6s ease-in-out infinite; }
-.floating-card.left { left: -60px; top: 100px; animation-delay: 0s; }
-.floating-card.right { right: -60px; top: 200px; animation-delay: 2s; }
-.floating-card h4 { font-size: 0.8rem; margin-bottom: 4px; }
-.floating-card p { font-size: 0.75rem; color: var(--text-muted); }
-@keyframes float { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-15px); } }
+        .btn-gold::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
 
-section { position: relative; z-index: 2; padding: 100px 20px; }
-.container { max-width: 1200px; margin: 0 auto; }
-.section-label { display: inline-block; font-size: 0.85rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 16px; font-weight: 600; }
-.section-title { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.8rem,4vw,3rem); font-weight: 700; margin-bottom: 24px; line-height: 1.2; }
-.section-text { color: var(--text-muted); font-size: 1.1rem; line-height: 1.8; max-width: 700px; }
+        .btn-gold:hover::after {
+            left: 100%;
+        }
 
-.problem { background: linear-gradient(180deg, var(--black) 0%, var(--black-light) 100%); }
-.problem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; margin-top: 60px; }
-.problem-card { background: var(--black-card); border: 1px solid var(--gray); border-radius: 20px; padding: 32px; transition: all 0.4s ease; opacity: 0; transform: translateY(30px); }
-.problem-card:hover { border-color: rgba(212,175,55,0.25); transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 30px rgba(212,175,55,0.05); }
-.problem-card i { font-size: 1.5rem; color: var(--gold); margin-bottom: 16px; display: block; }
-.problem-card h3 { font-size: 1.1rem; margin-bottom: 8px; font-weight: 600; }
-.problem-card p { color: var(--text-muted); font-size: 0.95rem; }
+        @keyframes gold-shine {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
 
-.solution { background: var(--black-light); }
-.solution-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 60px; }
-.solution-card { background: linear-gradient(145deg, var(--black-card), var(--gray)); border: 1px solid rgba(212,175,55,0.08); border-radius: 24px; padding: 40px; position: relative; overflow: hidden; transition: all 0.4s ease; opacity: 0; transform: translateY(30px); }
-.solution-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold)); background-size: 200% 100%; transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease; animation: metallicShine 3s ease-in-out infinite; }
-.solution-card:hover::before { transform: scaleX(1); }
-.solution-card:hover { border-color: rgba(212,175,55,0.2); transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
-.solution-icon { font-size: 2.5rem; margin-bottom: 20px; display: block; }
-.solution-card h3 { font-size: 1.3rem; margin-bottom: 12px; font-weight: 600; }
-.solution-card p { color: var(--text-muted); line-height: 1.7; }
+        .glass-card-metallic {
+            background: rgba(0, 0, 0, 0.92);
+            border-radius: 20px;
+            backdrop-filter: blur(15px);
+            position: relative;
+            z-index: 1;
+            border: 1px solid rgba(255,215,0,0.25);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
 
-.how-it-works { background: var(--black); }
-.steps-container { display: flex; justify-content: space-between; align-items: flex-start; gap: 30px; margin-top: 60px; position: relative; }
-.steps-line { position: absolute; top: 40px; left: 10%; right: 10%; height: 2px; background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold)); background-size: 200% 100%; opacity: 0.3; z-index: 0; animation: metallicShine 4s ease-in-out infinite; }
-.step { flex: 1; text-align: center; position: relative; z-index: 1; opacity: 0; transform: translateY(30px); }
-.step-number { width: 80px; height: 80px; background: linear-gradient(145deg, var(--black-card), var(--gray)); border: 2px solid var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; font-weight: 700; margin: 0 auto 24px; position: relative; box-shadow: 0 0 30px rgba(212,175,55,0.1); }
-.step-number .metallic-gold { -webkit-text-fill-color: transparent; }
-.step h3 { font-size: 1.2rem; margin-bottom: 12px; font-weight: 600; }
-.step p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; }
-@media (max-width: 768px) { .steps-container { flex-direction: column; gap: 50px; } .steps-line { display: none; } .step-number { width: 60px; height: 60px; font-size: 1.2rem; } }
+        .glass-card-metallic:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255,215,0,0.15);
+        }
 
-.app-experience { background: linear-gradient(180deg, var(--black-light) 0%, var(--black) 100%); }
-.app-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 60px; }
-.app-card { background: var(--black-card); border: 1px solid var(--gray); border-radius: 20px; padding: 32px; transition: all 0.4s ease; opacity: 0; transform: translateY(30px); }
-.app-card:hover { border-color: rgba(212,175,55,0.2); transform: translateY(-5px) scale(1.02); box-shadow: 0 20px 40px rgba(0,0,0,0.3), 0 0 30px rgba(212,175,55,0.05); }
-.app-icon { width: 56px; height: 56px; background: linear-gradient(135deg, rgba(212,175,55,0.08), rgba(212,175,55,0.03)); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: var(--gold); margin-bottom: 20px; }
-.app-card h3 { font-size: 1.1rem; margin-bottom: 8px; font-weight: 600; }
-.app-card p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; }
+        .glass-card-metallic::before {
+            content: ""; position: absolute; inset: 0; border-radius: 20px; padding: 1.5px;
+            background: linear-gradient(90deg, #BF953F, #FCF6BA, #B38728, #FFF, #B38728, #FCF6BA, #BF953F);
+            background-size: 300% 100%;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; z-index: -1;
+            animation: metallic-glow 5s linear infinite;
+        }
 
-.network-goals { background: var(--black); position: relative; overflow: hidden; }
-.network-goals::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 600px; height: 600px; background: radial-gradient(circle, rgba(212,175,55,0.04) 0%, transparent 70%); pointer-events: none; }
-.network-visual { margin-top: 60px; height: 400px; position: relative; display: flex; align-items: center; justify-content: center; }
-.network-node { position: absolute; width: 80px; height: 80px; background: linear-gradient(145deg, var(--black-card), var(--gray)); border: 1px solid rgba(212,175,55,0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; box-shadow: 0 0 30px rgba(212,175,55,0.1); animation: pulse 3s ease-in-out infinite; }
-.network-node:nth-child(9) { top: 20%; left: 20%; animation-delay: 0s; }
-.network-node:nth-child(10) { top: 15%; left: 50%; animation-delay: 0.5s; }
-.network-node:nth-child(11) { top: 20%; right: 20%; animation-delay: 1s; }
-.network-node:nth-child(12) { top: 50%; left: 10%; animation-delay: 1.5s; }
-.network-node:nth-child(13) { top: 50%; left: 50%; transform: translate(-50%,-50%); width: 100px; height: 100px; font-size: 2rem; animation-delay: 0.3s; }
-.network-node:nth-child(14) { top: 50%; right: 10%; animation-delay: 2s; }
-.network-node:nth-child(15) { bottom: 20%; left: 25%; animation-delay: 2.5s; }
-.network-node:nth-child(16) { bottom: 20%; right: 25%; animation-delay: 0.8s; }
-.network-line { position: absolute; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent); background-size: 200% 100%; opacity: 0.2; animation: metallicShine 3s ease-in-out infinite; }
-@keyframes pulse { 0%,100% { transform: scale(1); box-shadow: 0 0 20px rgba(212,175,55,0.1); } 50% { transform: scale(1.05); box-shadow: 0 0 40px rgba(212,175,55,0.25); } }
-@media (max-width: 768px) { .network-visual { height: 300px; } .network-node { width: 50px; height: 50px; font-size: 1rem; } .network-node:nth-child(13) { width: 70px; height: 70px; font-size: 1.5rem; } }
+        @keyframes metallic-glow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 150% 50%; }
+            100% { background-position: 300% 50%; }
+        }
 
-.for-who { background: linear-gradient(180deg, var(--black) 0%, var(--black-light) 100%); }
-.for-who-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 60px; }
-.for-who-card { background: var(--black-card); border: 1px solid var(--gray); border-radius: 16px; padding: 28px; display: flex; align-items: flex-start; gap: 16px; transition: all 0.3s ease; opacity: 0; transform: translateY(30px); }
-.for-who-card:hover { border-color: rgba(212,175,55,0.2); transform: translateX(5px); }
-.for-who-card i { color: var(--gold); font-size: 1.2rem; margin-top: 4px; flex-shrink: 0; }
-.for-who-card p { font-size: 1rem; line-height: 1.5; }
+        .hero-bg {
+            background-color: #050506;
+            background-image: radial-gradient(circle at 50% 20%, rgba(255,215,0,0.07) 0%, rgba(5,5,6,1) 70%);
+        }
 
-.differential { background: var(--black-light); }
-.comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 60px; max-width: 900px; margin-left: auto; margin-right: auto; }
-.comparison-side { background: var(--black-card); border-radius: 24px; padding: 40px; border: 1px solid var(--gray); }
-.comparison-side.highlight { border-color: rgba(212,175,55,0.3); background: linear-gradient(145deg, var(--black-card), rgba(212,175,55,0.03)); position: relative; overflow: hidden; box-shadow: 0 0 40px rgba(212,175,55,0.05); }
-.comparison-side.highlight::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold)); background-size: 200% 100%; animation: metallicShine 3s ease-in-out infinite; }
-.comparison-side h3 { font-size: 1.3rem; margin-bottom: 24px; font-weight: 600; }
-.comparison-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--gray); }
-.comparison-item:last-child { border-bottom: none; }
-.comparison-item i { font-size: 1rem; }
-.comparison-side:not(.highlight) .comparison-item i { color: var(--text-muted); }
-.comparison-side.highlight .comparison-item i { color: var(--gold); }
-.comparison-item span { font-size: 0.95rem; }
-@media (max-width: 768px) { .comparison { grid-template-columns: 1fr; } }
+        .floating { animation: float 6s ease-in-out infinite; }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
 
-.transformation { background: var(--black); }
-.transformation-timeline { max-width: 700px; margin: 60px auto 0; position: relative; }
-.transformation-timeline::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, var(--gold), var(--gold-light), var(--gold)); background-size: 100% 200%; transform: translateX(-50%); animation: metallicShine 4s ease-in-out infinite; }
-.transformation-item { display: flex; align-items: center; margin-bottom: 60px; position: relative; opacity: 0; transform: translateX(-30px); }
-.transformation-item:nth-child(even) { flex-direction: row-reverse; transform: translateX(30px); }
-.transformation-item:last-child { margin-bottom: 0; }
-.transformation-content { width: 45%; background: var(--black-card); border: 1px solid var(--gray); border-radius: 20px; padding: 32px; position: relative; }
-.transformation-item:nth-child(odd) .transformation-content { margin-right: auto; }
-.transformation-item:nth-child(even) .transformation-content { margin-left: auto; }
-.transformation-dot { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 20px; height: 20px; background: linear-gradient(135deg, var(--gold), var(--gold-light)); border-radius: 50%; border: 4px solid var(--black); box-shadow: 0 0 20px rgba(212,175,55,0.4); z-index: 2; animation: dotPulse 2s ease-in-out infinite; }
-@keyframes dotPulse { 0%,100% { box-shadow: 0 0 20px rgba(212,175,55,0.4); } 50% { box-shadow: 0 0 35px rgba(212,175,55,0.7); } }
-.transformation-label { font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; font-weight: 600; }
-.transformation-text { font-size: 1.1rem; font-style: italic; line-height: 1.6; }
-.transformation-arrow { position: absolute; left: 50%; bottom: -40px; transform: translateX(-50%); color: var(--gold); font-size: 1.5rem; animation: bounce 2s infinite; }
-.transformation-item:last-child .transformation-arrow { display: none; }
-@keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(10px); } }
-@media (max-width: 768px) { .transformation-timeline::before { left: 20px; } .transformation-item, .transformation-item:nth-child(even) { flex-direction: column; align-items: flex-start; padding-left: 50px; transform: translateX(0); } .transformation-content { width: 100%; margin: 0 !important; } .transformation-dot { left: 20px; } .transformation-arrow { left: 20px; } }
+        .gradient-border {
+            position: relative;
+            background: #050506;
+            background-clip: padding-box;
+            border: 1px solid rgba(255,215,0,0.3);
+            border-radius: 20px;
+        }
 
-.cta-section { background: linear-gradient(180deg, var(--black-light) 0%, var(--black) 100%); text-align: center; position: relative; overflow: hidden; }
-.cta-section::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(ellipse at 50% 50%, rgba(212,175,55,0.08) 0%, transparent 60%); pointer-events: none; }
-.cta-title { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2rem,5vw,3.5rem); font-weight: 700; margin-bottom: 24px; background: linear-gradient(135deg, #8B6914, #D4AF37, #FFF8DC, #D4AF37, #C5A028); background-size: 200% 200%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: metallicShine 4s ease-in-out infinite; }
-.cta-text { font-size: 1.2rem; color: var(--text-muted); max-width: 600px; margin: 0 auto 40px; line-height: 1.7; }
-.cta-button { display: inline-flex; align-items: center; gap: 12px; background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: var(--black); padding: 22px 56px; border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 1.15rem; transition: all 0.4s ease; border: none; cursor: pointer; position: relative; overflow: hidden; box-shadow: 0 0 30px rgba(212,175,55,0.3); }
-.cta-button:hover { transform: translateY(-3px); box-shadow: 0 0 50px rgba(212,175,55,0.5), 0 15px 40px rgba(212,175,55,0.2); }
-.cta-button i { transition: transform 0.3s ease; }
-.cta-button:hover i { transform: translateX(5px); }
+        .gradient-border::before {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            border-radius: 21px;
+            padding: 1px;
+            background: linear-gradient(90deg, #BF953F, #FCF6BA, #B38728, #FFF, #B38728, #FCF6BA, #BF953F);
+            background-size: 300% 100%;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            animation: metallic-glow 5s linear infinite;
+        }
 
-.faq { background: var(--black); }
-.faq-list { max-width: 800px; margin: 60px auto 0; }
-.faq-item { background: var(--black-card); border: 1px solid var(--gray); border-radius: 16px; margin-bottom: 16px; overflow: hidden; transition: all 0.3s ease; opacity: 0; transform: translateY(20px); }
-.faq-item:hover { border-color: rgba(212,175,55,0.15); }
-.faq-question { padding: 24px 28px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 600; font-size: 1.05rem; transition: all 0.3s ease; }
-.faq-question:hover { color: var(--gold); }
-.faq-icon { color: var(--gold); transition: transform 0.3s ease; font-size: 0.9rem; }
-.faq-item.active .faq-icon { transform: rotate(180deg); }
-.faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.4s ease; padding: 0 28px; }
-.faq-item.active .faq-answer { max-height: 300px; padding: 0 28px 24px; }
-.faq-answer p { color: var(--text-muted); line-height: 1.7; }
+        .scarcity-bar { animation: scarcity-pulse 2s ease-in-out infinite; }
+        @keyframes scarcity-pulse {
+            0%, 100% { box-shadow: 0 0 10px rgba(255,215,0,0.2); }
+            50% { box-shadow: 0 0 25px rgba(255,215,0,0.4); }
+        }
 
-.final-cta { background: linear-gradient(180deg, var(--black) 0%, var(--black-light) 100%); text-align: center; padding: 120px 20px; }
-.final-cta-text { font-size: 1.3rem; color: var(--text); margin-bottom: 40px; max-width: 500px; margin-left: auto; margin-right: auto; line-height: 1.6; }
+        .testimonial-card {
+            background: rgba(0, 0, 0, 0.95);
+            border: 1px solid rgba(255,215,0,0.15);
+            border-radius: 16px;
+            padding: 24px;
+            transition: all 0.3s;
+        }
 
-footer { background: var(--black); border-top: 1px solid var(--gray); padding: 60px 20px 30px; text-align: center; }
-.footer-logo { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.5rem; letter-spacing: 2px; margin-bottom: 16px; }
-.footer-tagline { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 32px; letter-spacing: 1px; }
-.footer-links { display: flex; justify-content: center; gap: 32px; margin-bottom: 40px; flex-wrap: wrap; }
-.footer-links a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; transition: color 0.3s ease; }
-.footer-links a:hover { color: var(--gold); }
-.footer-copy { color: var(--text-muted); font-size: 0.85rem; opacity: 0.6; }
+        .testimonial-card:hover {
+            border-color: rgba(255,215,0,0.4);
+            transform: translateY(-3px);
+        }
 
-.mobile-cta { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: rgba(5,5,5,0.95); backdrop-filter: blur(20px); padding: 16px 20px; border-top: 1px solid rgba(212,175,55,0.2); z-index: 999; justify-content: center; }
-.mobile-cta a { display: flex; align-items: center; justify-content: center; gap: 10px; background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: var(--black); padding: 16px 40px; border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 1rem; width: 100%; max-width: 400px; box-shadow: 0 0 20px rgba(212,175,55,0.2); }
-@media (max-width: 768px) { .mobile-cta { display: flex; } footer { padding-bottom: 100px; } .final-cta { padding-bottom: 140px; } }
+        .pain-point { position: relative; padding-left: 20px; }
+        .pain-point::before { content: '\2717'; position: absolute; left: 0; color: #ef4444; font-weight: 900; }
 
-.reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
-.reveal.active { opacity: 1; transform: translateY(0); }
+        .solution-point { position: relative; padding-left: 20px; }
+        .solution-point::before { content: '\2713'; position: absolute; left: 0; color: #FFD700; font-weight: 900; }
 
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: var(--black); }
-::-webkit-scrollbar-thumb { background: var(--gray); border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: var(--gold-dark); }
-</style>
+        .sticky-cta {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(5,5,6,0.95);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255,215,0,0.2);
+            padding: 12px 16px;
+            z-index: 100;
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+        }
+
+        .sticky-cta.visible { transform: translateY(0); }
+
+        .badge-glow { animation: badge-glow 2s ease-in-out infinite; }
+        @keyframes badge-glow {
+            0%, 100% { box-shadow: 0 0 5px rgba(255,215,0,0.3); }
+            50% { box-shadow: 0 0 20px rgba(255,215,0,0.6); }
+        }
+
+        .marquee-track { display: flex; animation: marquee 30s linear infinite; }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .marquee-container { overflow: hidden; white-space: nowrap; }
+
+        .social-proof-avatar {
+            width: 32px; height: 32px; border-radius: 50%;
+            border: 2px solid #FFD700;
+            background: linear-gradient(135deg, #1f1f22, #0a0a0c);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 10px; font-weight: 900; color: #FFD700;
+        }
+
+        .price-tag { position: relative; display: inline-block; }
+        .price-tag::before {
+            content: ''; position: absolute; inset: -4px -12px;
+            background: rgba(255,215,0,0.1); border-radius: 8px;
+            border: 1px solid rgba(255,215,0,0.2);
+            transform: rotate(-2deg); z-index: -1;
+        }
+
+        .urgency-stripe {
+            background: repeating-linear-gradient(
+                45deg,
+                rgba(239,68,68,0.1),
+                rgba(239,68,68,0.1) 10px,
+                rgba(239,68,68,0.05) 10px,
+                rgba(239,68,68,0.05) 20px
+            );
+        }
+    </style>
 </head>
-<body>
-<canvas id="particles-canvas"></canvas>
+<body class="antialiased selection:bg-gold-main selection:text-black">
 
-<nav class="navbar" id="navbar">
-<div class="nav-logo metallic-gold">PROTOCOLO <span style="color:var(--text);">ELITE SF</span></div>
-<a href="https://pay.sunize.com.br/KhpxkXvO" class="nav-cta shimmer">Começar Agora</a>
-</nav>
+    <!-- STICKY CTA -->
+    <div id="sticky-cta" class="sticky-cta">
+        <div class="max-w-4xl mx-auto flex items-center justify-between gap-4">
+            <div class="hidden sm:block">
+                <p class="text-[10px] text-zinc-400 uppercase tracking-widest font-bold">Restam apenas <span class="text-red-400 font-black">7 vagas</span></p>
+                <p class="text-xs text-white font-black uppercase">Protocolo ELITE SF — R$ 14/mês</p>
+            </div>
+            <a href="https://pay.sunize.com.br/MActKQPP" target="_blank" class="btn-gold px-6 py-3 text-[10px] sm:text-xs tracking-wider flex-shrink-0">
+                Garantir Minha Vaga Agora
+            </a>
+        </div>
+    </div>
 
-<section class="hero">
-<div class="hero-bg"></div>
-<div class="hero-glow"></div>
-<div class="hero-content">
-<div class="hero-badge">Sistema de Evolução Pessoal</div>
-<h1 class="hero-title metallic-gold">PROTOCOLO ELITE SF</h1>
-<p class="hero-headline">Pare de apenas querer mudar. Comece a construir uma nova versão de você.</p>
-<p class="hero-subheadline">Um sistema de desenvolvimento pessoal criado para transformar intenção em ação através de metas, missões, organização e evolução diária.</p>
-<a href="https://pay.sunize.com.br/KhpxkXvO" class="hero-cta shimmer">QUERO COMEÇAR AGORA <i class="fas fa-arrow-right"></i></a>
-<p class="hero-security"><i class="fas fa-shield-alt"></i> Comece sua jornada de evolução hoje.</p>
+    <!-- HERO SECTION -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 pb-16 px-4 hero-bg">
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] sm:w-[500px] sm:h-[500px] bg-gold-main/5 rounded-full blur-[120px] pointer-events-none"></div>
 
-<div class="hero-visual">
-<div class="floating-card left"><h4 class="metallic-gold">Meta Definida</h4><p>+12 objetivos ativos</p></div>
-<div class="phone-mockup">
-<div class="phone-screen">
-<div class="phone-header"><span class="phone-logo metallic-gold">ELITE SF</span><div class="phone-avatar"></div></div>
-<div class="phone-card"><div class="phone-card-title">Progresso Geral</div><div class="phone-progress"><div class="phone-progress-bar"></div></div></div>
-<div class="phone-card"><div class="phone-card-title">Missões de Hoje</div><div class="phone-missions"><div class="phone-mission"><i class="fas fa-check-circle"></i> Ler 10 páginas</div><div class="phone-mission"><i class="fas fa-check-circle"></i> Exercício físico</div><div class="phone-mission"><i class="fas fa-circle"></i> Meditação</div></div></div>
-</div>
-</div>
-<div class="floating-card right"><h4 class="metallic-gold">Patente Atual</h4><p>Elite Ouro III</p></div>
-</div>
-</div>
-</section>
+        <div class="max-w-4xl mx-auto text-center z-10" data-aos="fade-down" data-aos-duration="1000">
 
-<section class="problem">
-<div class="container">
-<span class="section-label metallic-gold">O Desafio</span>
-<h2 class="section-title">Você sabe que precisa mudar. Mas sabe exatamente por onde começar?</h2>
-<p class="section-text">O problema nem sempre é falta de vontade. Muitas vezes, é falta de um sistema que transforme seus objetivos em ações concretas.</p>
-<div class="problem-grid">
-<div class="problem-card"><i class="fas fa-bed"></i><h3>Falta de Disciplina</h3><p>Dificuldade em manter hábitos consistentes mesmo sabendo o que precisa fazer.</p></div>
-<div class="problem-card"><i class="fas fa-clock"></i><h3>Procrastinação</h3><p>Adiar tarefas importantes e perder tempo com atividades que não agregam valor.</p></div>
-<div class="problem-card"><i class="fas fa-random"></i><h3>Falta de Organização</h3><p>Sentir que está ocupado o dia todo, mas sem produzir resultados significativos.</p></div>
-<div class="problem-card"><i class="fas fa-file-alt"></i><h3>Metas no Papel</h3><p>Objetivos que nunca saem da lista de desejos e se tornam realidade.</p></div>
-<div class="problem-card"><i class="fas fa-chart-line"></i><h3>Inconstância</h3><p>Começar motivado e abandonar o projeto depois de poucos dias.</p></div>
-<div class="problem-card"><i class="fas fa-compass"></i><h3>Falta de Direção</h3><p>Não ter clareza sobre qual caminho seguir para alcançar seus objetivos.</p></div>
-</div>
-</div>
-</section>
+            <!-- SOCIAL PROOF STRIP -->
+            <div class="mb-6 flex items-center justify-center gap-2">
+                <div class="flex -space-x-2">
+                    <div class="social-proof-avatar">JD</div>
+                    <div class="social-proof-avatar">MR</div>
+                    <div class="social-proof-avatar">LF</div>
+                    <div class="social-proof-avatar">+89</div>
+                </div>
+                <p class="text-[10px] text-zinc-500 uppercase tracking-wider font-bold"><span class="text-gold-main">93 pessoas</span> já entraram na turma de validação</p>
+            </div>
 
-<section class="solution">
-<div class="container">
-<span class="section-label metallic-gold">A Solução</span>
-<h2 class="section-title">Conheça o <span class="metallic-gold">PROTOCOLO ELITE SF</span></h2>
-<p class="section-text">Um sistema completo de evolução pessoal que transforma intenção em ação através de metodologia estruturada e execução diária.</p>
-<div class="solution-grid">
-<div class="solution-card"><span class="solution-icon metallic-gold">&#127919;</span><h3 class="metallic-gold">Metas</h3><p>Transforme aquilo que você deseja alcançar em objetivos claros, mensuráveis e com prazos definidos.</p></div>
-<div class="solution-card"><span class="solution-icon metallic-gold">&#9889;</span><h3 class="metallic-gold">Missões</h3><p>Converta seus objetivos em pequenas ações que podem ser executadas diariamente, criando consistência.</p></div>
-<div class="solution-card"><span class="solution-icon metallic-gold">&#128200;</span><h3 class="metallic-gold">Evolução</h3><p>Acompanhe seu progresso e perceba sua evolução ao longo da jornada com métricas visuais.</p></div>
-<div class="solution-card"><span class="solution-icon metallic-gold">&#129504;</span><h3 class="metallic-gold">Organização</h3><p>Tenha mais clareza sobre o que precisa ser feito e quando agir, eliminando a sobrecarga mental.</p></div>
-<div class="solution-card"><span class="solution-icon metallic-gold">&#127942;</span><h3 class="metallic-gold">Gamificação</h3><p>Utilize progresso, pontuação, patentes e desafios para tornar sua evolução mais envolvente e divertida.</p></div>
-</div>
-</div>
-</section>
+            <!-- ALERTA DE VAGAS LIMITADAS -->
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-red-500/40 bg-red-950/40 backdrop-blur-sm mb-6 shadow-[0_0_15px_rgba(239,68,68,0.2)]">
+                <span class="relative flex h-2.5 w-2.5">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
+                </span>
+                <span class="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.2em] text-red-400">Turma de Validação: Restam apenas <span id="vagas-restantes" class="text-white font-black">7</span> vagas de 100</span>
+            </div>
 
-<section class="how-it-works">
-<div class="container">
-<span class="section-label metallic-gold">Como Funciona</span>
-<h2 class="section-title">Quatro passos para transformar sua rotina</h2>
-<div class="steps-container">
-<div class="steps-line"></div>
-<div class="step"><div class="step-number"><span class="metallic-gold">01</span></div><h3>DEFINA</h3><p>Identifique onde você quer evoluir e estabeleça objetivos claros.</p></div>
-<div class="step"><div class="step-number"><span class="metallic-gold">02</span></div><h3>PLANEJE</h3><p>Transforme seus objetivos em ações práticas e diárias.</p></div>
-<div class="step"><div class="step-number"><span class="metallic-gold">03</span></div><h3>EXECUTE</h3><p>Complete suas missões e mantenha consistência na rotina.</p></div>
-<div class="step"><div class="step-number"><span class="metallic-gold">04</span></div><h3>EVOLUA</h3><p>Acompanhe seu progresso e continue avançando na jornada.</p></div>
-</div>
-</div>
-</section>
+            <h1 class="text-3xl sm:text-5xl md:text-6xl font-black italic uppercase leading-tight tracking-tight mb-6" data-aos="fade-up" data-aos-delay="200">
+                Chega de conselhos genéricos.<br>
+                <span class="gold-text">A I.A. vai forjar sua disciplina.</span>
+            </h1>
 
-<section class="app-experience">
-<div class="container">
-<span class="section-label metallic-gold">Experiência</span>
-<h2 class="section-title">Tudo que você precisa em um só lugar</h2>
-<p class="section-text">Uma interface pensada para facilitar sua evolução diária com todas as ferramentas essenciais.</p>
-<div class="app-grid">
-<div class="app-card"><div class="app-icon"><i class="fas fa-tasks metallic-gold"></i></div><h3>Missões Diárias</h3><p>Ações concretas para executar todos os dias, mantendo o foco no que realmente importa.</p></div>
-<div class="app-card"><div class="app-icon"><i class="fas fa-bullseye metallic-gold"></i></div><h3>Metas</h3><p>Objetivos estruturados com prazos e milestones para acompanhar seu avanço.</p></div>
-<div class="app-card"><div class="app-icon"><i class="fas fa-chart-bar metallic-gold"></i></div><h3>Progresso</h3><p>Visualize sua evolução com gráficos e indicadores de desempenho.</p></div>
-<div class="app-card"><div class="app-icon"><i class="fas fa-calendar-check metallic-gold"></i></div><h3>Organização</h3><p>Gerencie seu tempo e prioridades com clareza e eficiência.</p></div>
-<div class="app-card"><div class="app-icon"><i class="fas fa-medal metallic-gold"></i></div><h3>Patentes</h3><p>Sistema de classificação que reconhece seu comprometimento e evolução.</p></div>
-<div class="app-card"><div class="app-icon"><i class="fas fa-star metallic-gold"></i></div><h3>Pontuação</h3><p>Ganhe pontos ao completar missões e manter sua constância.</p></div>
-<div class="app-card"><div class="app-icon"><i class="fas fa-seedling metallic-gold"></i></div><h3>Evolução Pessoal</h3><p>Acompanhe diferentes áreas da sua vida e veja seu crescimento.</p></div>
-<div class="app-card"><div class="app-icon"><i class="fas fa-project-diagram metallic-gold"></i></div><h3>Rede de Metas</h3><p>Visualize como suas ações se conectam e contribuem para objetivos maiores.</p></div>
-<div class="app-card"><div class="app-icon"><i class="fas fa-fire metallic-gold"></i></div><h3>Desafios</h3><p>Participe de desafios especiais para acelerar sua transformação.</p></div>
-</div>
-</div>
-</section>
+            <p class="text-zinc-400 text-xs sm:text-sm max-w-2xl mx-auto mb-10 leading-relaxed font-semibold uppercase tracking-wider" data-aos="fade-up" data-aos-delay="400">
+                O Protocolo ELITE SF analisa 15 dimensões do seu perfil comportamental e cria um protocolo diário de 30 dias exclusivo para você. Pare de procrastinar e comece a executar como a elite.
+            </p>
 
-<section class="network-goals">
-<div class="container">
-<span class="section-label metallic-gold">Conexão</span>
-<h2 class="section-title">Suas metas não precisam existir isoladamente</h2>
-<p class="section-text">O sistema visualiza metas e missões como elementos conectados, permitindo que você enxergue como diferentes ações contribuem para objetivos maiores.</p>
-<div class="network-visual">
-<div class="network-line" style="top:30%;left:20%;width:30%;transform:rotate(15deg);"></div>
-<div class="network-line" style="top:30%;right:20%;width:30%;transform:rotate(-15deg);"></div>
-<div class="network-line" style="top:50%;left:15%;width:35%;transform:rotate(0deg);"></div>
-<div class="network-line" style="top:50%;right:15%;width:35%;transform:rotate(0deg);"></div>
-<div class="network-line" style="bottom:30%;left:25%;width:25%;transform:rotate(-20deg);"></div>
-<div class="network-line" style="bottom:30%;right:25%;width:25%;transform:rotate(20deg);"></div>
-<div class="network-node"><i class="fas fa-book metallic-gold"></i></div>
-<div class="network-node"><i class="fas fa-dumbbell metallic-gold"></i></div>
-<div class="network-node"><i class="fas fa-brain metallic-gold"></i></div>
-<div class="network-node"><i class="fas fa-briefcase metallic-gold"></i></div>
-<div class="network-node"><i class="fas fa-network-wired metallic-gold"></i></div>
-<div class="network-node"><i class="fas fa-heart metallic-gold"></i></div>
-<div class="network-node"><i class="fas fa-users metallic-gold"></i></div>
-<div class="network-node"><i class="fas fa-graduation-cap metallic-gold"></i></div>
-</div>
-</div>
-</section>
+            <!-- VSL / Video Placeholder -->
+            <div class="relative max-w-3xl mx-auto rounded-2xl overflow-hidden border border-gold-main/30 mb-10 bg-zinc-950 aspect-video flex items-center justify-center group cursor-pointer shadow-[0_0_30px_rgba(0,0,0,0.8)]" data-aos="zoom-in" data-aos-delay="600">
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-90"></div>
+                <div class="w-16 h-16 sm:w-20 sm:h-20 bg-gold-main rounded-full flex items-center justify-center pl-1.5 shadow-[0_0_25px_rgba(255,215,0,0.5)] z-10 transform group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-play text-black text-2xl sm:text-3xl"></i>
+                </div>
+                <p class="absolute bottom-4 left-0 w-full text-center text-[10px] sm:text-xs font-black tracking-[0.2em] text-gold-main uppercase z-10">Clique para assistir a apresentação</p>
+            </div>
 
-<section class="for-who">
-<div class="container">
-<span class="section-label metallic-gold">Para Quem É</span>
-<h2 class="section-title">O <span class="metallic-gold">PROTOCOLO ELITE SF</span> foi feito para quem decidiu parar de adiar.</h2>
-<div class="for-who-grid">
-<div class="for-who-card"><i class="fas fa-check-circle metallic-gold"></i><p>Para quem quer mais <strong>disciplina</strong> na rotina diária.</p></div>
-<div class="for-who-card"><i class="fas fa-check-circle metallic-gold"></i><p>Para quem quer <strong>organizar</strong> sua rotina de forma eficiente.</p></div>
-<div class="for-who-card"><i class="fas fa-check-circle metallic-gold"></i><p>Para quem possui <strong>grandes objetivos</strong> e precisa de direção.</p></div>
-<div class="for-who-card"><i class="fas fa-check-circle metallic-gold"></i><p>Para quem começa projetos e não consegue manter <strong>constância</strong>.</p></div>
-<div class="for-who-card"><i class="fas fa-check-circle metallic-gold"></i><p>Para quem quer <strong>evoluir diariamente</strong> em todas as áreas da vida.</p></div>
-<div class="for-who-card"><i class="fas fa-check-circle metallic-gold"></i><p>Para quem quer transformar <strong>intenção em ação</strong> de verdade.</p></div>
-</div>
-</div>
-</section>
+            <div data-aos="fade-up" data-aos-delay="800">
+                <a href="https://pay.sunize.com.br/MActKQPP" target="_blank" class="btn-gold inline-block w-full sm:w-auto px-10 py-4 text-sm sm:text-base tracking-wider">
+                    Quero Garantir Minha Vaga Promocional
+                </a>
+                <p class="text-zinc-600 text-[10px] sm:text-xs mt-4 font-bold flex items-center justify-center gap-2 uppercase tracking-widest">
+                    <i class="fa-solid fa-shield-halved text-gold-main"></i> Garantia incondicional de 7 dias
+                </p>
+            </div>
+        </div>
+    </section>
 
-<section class="differential">
-<div class="container">
-<span class="section-label metallic-gold">Diferencial</span>
-<h2 class="section-title">Não é apenas conteúdo. É <span class="metallic-gold">execução.</span></h2>
-<p class="section-text" style="text-align:center;margin:0 auto 40px;">A diferença entre consumir informação e realmente transformar sua vida está na ação.</p>
-<div class="comparison">
-<div class="comparison-side">
-<h3>Conteúdo Tradicional</h3>
-<div class="comparison-item"><i class="fas fa-play-circle"></i><span>Assiste</span></div>
-<div class="comparison-item"><i class="fas fa-book-open"></i><span>Aprende</span></div>
-<div class="comparison-item"><i class="fas fa-bolt"></i><span>Se motiva</span></div>
-<div class="comparison-item"><i class="fas fa-times-circle"></i><span>Esquece</span></div>
-</div>
-<div class="comparison-side highlight">
-<h3 class="metallic-gold">PROTOCOLO ELITE SF</h3>
-<div class="comparison-item"><i class="fas fa-check-circle metallic-gold"></i><span>Define</span></div>
-<div class="comparison-item"><i class="fas fa-check-circle metallic-gold"></i><span>Planeja</span></div>
-<div class="comparison-item"><i class="fas fa-check-circle metallic-gold"></i><span>Executa</span></div>
-<div class="comparison-item"><i class="fas fa-check-circle metallic-gold"></i><span>Acompanha</span></div>
-<div class="comparison-item"><i class="fas fa-check-circle metallic-gold"></i><span>Evolui</span></div>
-</div>
-</div>
-</div>
-</section>
+    <!-- SOCIAL PROOF MARQUEE -->
+    <section class="py-4 bg-zinc-950 border-y border-zinc-900 overflow-hidden">
+        <div class="marquee-container">
+            <div class="marquee-track">
+                <span class="text-[10px] text-zinc-500 uppercase tracking-widest font-bold mx-8 flex items-center gap-2">
+                    <i class="fa-solid fa-star text-gold-main"></i> "Em 15 dias minha produtividade triplicou" — João D.
+                </span>
+                <span class="text-[10px] text-zinc-500 uppercase tracking-widest font-bold mx-8 flex items-center gap-2">
+                    <i class="fa-solid fa-star text-gold-main"></i> "Finalmente parei de procrastinar" — Maria R.
+                </span>
+                <span class="text-[10px] text-zinc-500 uppercase tracking-widest font-bold mx-8 flex items-center gap-2">
+                    <i class="fa-solid fa-star text-gold-main"></i> "O melhor investimento que fiz em mim" — Lucas F.
+                </span>
+                <span class="text-[10px] text-zinc-500 uppercase tracking-widest font-bold mx-8 flex items-center gap-2">
+                    <i class="fa-solid fa-star text-gold-main"></i> "A IA entende minha rotina perfeitamente" — Ana P.
+                </span>
+                <span class="text-[10px] text-zinc-500 uppercase tracking-widest font-bold mx-8 flex items-center gap-2">
+                    <i class="fa-solid fa-star text-gold-main"></i> "Consegui ler 12 livros em 2 meses" — Carlos M.
+                </span>
+                <span class="text-[10px] text-zinc-500 uppercase tracking-widest font-bold mx-8 flex items-center gap-2">
+                    <i class="fa-solid fa-star text-gold-main"></i> "Minha disciplina mudou 180°" — Beatriz S.
+                </span>
+                <span class="text-[10px] text-zinc-500 uppercase tracking-widest font-bold mx-8 flex items-center gap-2">
+                    <i class="fa-solid fa-star text-gold-main"></i> "Em 15 dias minha produtividade triplicou" — João D.
+                </span>
+                <span class="text-[10px] text-zinc-500 uppercase tracking-widest font-bold mx-8 flex items-center gap-2">
+                    <i class="fa-solid fa-star text-gold-main"></i> "Finalmente parei de procrastinar" — Maria R.
+                </span>
+                <span class="text-[10px] text-zinc-500 uppercase tracking-widest font-bold mx-8 flex items-center gap-2">
+                    <i class="fa-solid fa-star text-gold-main"></i> "O melhor investimento que fiz em mim" — Lucas F.
+                </span>
+                <span class="text-[10px] text-zinc-500 uppercase tracking-widest font-bold mx-8 flex items-center gap-2">
+                    <i class="fa-solid fa-star text-gold-main"></i> "A IA entende minha rotina perfeitamente" — Ana P.
+                </span>
+                <span class="text-[10px] text-zinc-500 uppercase tracking-widest font-bold mx-8 flex items-center gap-2">
+                    <i class="fa-solid fa-star text-gold-main"></i> "Consegui ler 12 livros em 2 meses" — Carlos M.
+                </span>
+                <span class="text-[10px] text-zinc-500 uppercase tracking-widest font-bold mx-8 flex items-center gap-2">
+                    <i class="fa-solid fa-star text-gold-main"></i> "Minha disciplina mudou 180°" — Beatriz S.
+                </span>
+            </div>
+        </div>
+    </section>
 
-<section class="transformation">
-<div class="container">
-<span class="section-label metallic-gold">Transformação</span>
-<h2 class="section-title">Sua jornada de evolução</h2>
-<div class="transformation-timeline">
-<div class="transformation-item">
-<div class="transformation-content">
-<div class="transformation-label metallic-gold">Antes</div>
-<p class="transformation-text">"Eu sei que preciso mudar, mas não consigo manter constância. Sempre começo motivado e acabo desistindo."</p>
-</div>
-<div class="transformation-dot"></div>
-<div class="transformation-arrow"><i class="fas fa-chevron-down metallic-gold"></i></div>
-</div>
-<div class="transformation-item">
-<div class="transformation-content">
-<div class="transformation-label metallic-gold">Durante</div>
-<p class="transformation-text">"Tenho objetivos claros e ações concretas para executar. Cada dia sei exatamente o que preciso fazer."</p>
-</div>
-<div class="transformation-dot"></div>
-<div class="transformation-arrow"><i class="fas fa-chevron-down metallic-gold"></i></div>
-</div>
-<div class="transformation-item">
-<div class="transformation-content">
-<div class="transformation-label metallic-gold">Depois</div>
-<p class="transformation-text">"Consigo visualizar meu progresso e continuar avançando. A evolução se tornou parte da minha rotina."</p>
-</div>
-<div class="transformation-dot"></div>
-</div>
-</div>
-</div>
-</section>
+    <!-- THE PROBLEM -->
+    <section class="py-20 px-4 bg-[#030304] border-t border-white/5 relative">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="text-red-500 text-[9px] font-black uppercase tracking-[0.3em]">O Problema Real</span>
+                <h2 class="text-2xl sm:text-4xl font-black italic uppercase text-white mb-3 mt-2">Por que você começa e <span class="text-red-500">nunca termina?</span></h2>
+                <p class="text-zinc-500 text-xs sm:text-sm uppercase tracking-widest font-bold">A culpa não é sua. O problema é tentar seguir um método que não foi feito para sua rotina.</p>
+            </div>
 
-<section class="cta-section">
-<div class="container">
-<h2 class="cta-title">Sua próxima evolução começa com uma decisão.</h2>
-<p class="cta-text">Você pode continuar esperando o momento perfeito ou começar a construir sua evolução hoje.</p>
-<a href="https://pay.sunize.com.br/KhpxkXvO" class="cta-button shimmer">QUERO FAZER PARTE DO PROTOCOLO ELITE SF <i class="fas fa-arrow-right"></i></a>
-</div>
-</section>
+            <div class="grid sm:grid-cols-3 gap-4">
+                <div class="glass-card-metallic p-6 flex flex-col items-center text-center" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-12 h-12 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-400 mb-4 text-lg">
+                        <i class="fa-solid fa-copy"></i>
+                    </div>
+                    <h3 class="text-xs font-black text-white uppercase tracking-wider mb-2">Métodos Genéricos</h3>
+                    <p class="text-[11px] text-zinc-400 leading-relaxed">Você tenta seguir rotinas prontas da internet, mas sua realidade de tempo e energia é completamente diferente.</p>
+                </div>
+                <div class="glass-card-metallic p-6 flex flex-col items-center text-center" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-12 h-12 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-400 mb-4 text-lg">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <h3 class="text-xs font-black text-white uppercase tracking-wider mb-2">Fadiga de Decisão</h3>
+                    <p class="text-[11px] text-zinc-400 leading-relaxed">Acordar sem saber exatamente o que fazer gera paralisia, cansaço mental e fuga imediata para o celular.</p>
+                </div>
+                <div class="glass-card-metallic p-6 flex flex-col items-center text-center border-red-500/30" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-12 h-12 rounded-xl bg-red-950/40 border border-red-500/30 flex items-center justify-center text-red-400 mb-4 text-lg">
+                        <i class="fa-solid fa-mobile-screen"></i>
+                    </div>
+                    <h3 class="text-xs font-black text-white uppercase tracking-wider mb-2">Sequestro de Atenção</h3>
+                    <p class="text-[11px] text-zinc-400 leading-relaxed">Sem um sistema que monitore seus hábitos, os vídeos curtos e as distrações sempre vencem sua força de vontade.</p>
+                </div>
+            </div>
 
-<section class="faq">
-<div class="container">
-<span class="section-label metallic-gold">Dúvidas</span>
-<h2 class="section-title">Perguntas Frequentes</h2>
-<div class="faq-list">
-<div class="faq-item">
-<div class="faq-question">O que é o <span class="metallic-gold">PROTOCOLO ELITE SF</span>?<i class="fas fa-chevron-down faq-icon"></i></div>
-<div class="faq-answer"><p>É um sistema de desenvolvimento pessoal digital que combina metas, missões diárias, organização e gamificação para transformar intenção em ação concreta e consistente.</p></div>
-</div>
-<div class="faq-item">
-<div class="faq-question">Como funciona o sistema de missões?<i class="fas fa-chevron-down faq-icon"></i></div>
-<div class="faq-answer"><p>As missões são pequenas ações diárias derivadas de suas metas maiores. Você recebe missões específicas para completar a cada dia, criando consistência e progresso gradual.</p></div>
-</div>
-<div class="faq-item">
-<div class="faq-question">Preciso usar todos os dias?<i class="fas fa-chevron-down faq-icon"></i></div>
-<div class="faq-answer"><p>O sistema é projetado para uso diário, mas você define seu próprio ritmo. A consistência é recomendada para melhores resultados, mas a flexibilidade está sempre disponível.</p></div>
-</div>
-<div class="faq-item">
-<div class="faq-question">O programa serve para iniciantes?<i class="fas fa-chevron-down faq-icon"></i></div>
-<div class="faq-answer"><p>Sim. O PROTOCOLO ELITE SF foi desenvolvido para qualquer pessoa que queira melhorar sua organização e disciplina, independentemente do nível de experiência.</p></div>
-</div>
-<div class="faq-item">
-<div class="faq-question">Como acesso o produto depois da compra?<i class="fas fa-chevron-down faq-icon"></i></div>
-<div class="faq-answer"><p>Após a confirmação do pagamento, você receberá as instruções de acesso no e-mail utilizado na compra. O processo é automático e rápido.</p></div>
-</div>
-<div class="faq-item">
-<div class="faq-question">Quais dispositivos são compatíveis?<i class="fas fa-chevron-down faq-icon"></i></div>
-<div class="faq-answer"><p>O PROTOCOLO ELITE SF é acessível via navegador web em qualquer dispositivo: smartphone, tablet ou computador. Basta ter conexão com a internet.</p></div>
-</div>
-</div>
-</div>
-</section>
+            <!-- PAIN vs SOLUTION COMPARISON -->
+            <div class="mt-12 grid md:grid-cols-2 gap-6" data-aos="fade-up">
+                <div class="bg-zinc-950 border border-red-500/20 rounded-2xl p-6">
+                    <h4 class="text-xs font-black text-red-400 uppercase tracking-wider mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-xmark"></i> Sem o Protocolo
+                    </h4>
+                    <ul class="space-y-3 text-[11px] text-zinc-400">
+                        <li class="pain-point">Você acorda sem direção e perde 2h no celular</li>
+                        <li class="pain-point">Sente culpa constante por não fazer o que prometeu</li>
+                        <li class="pain-point">Repete o mesmo ciclo de fracasso toda semana</li>
+                        <li class="pain-point">Gasta dinheiro em cursos que nunca termina</li>
+                    </ul>
+                </div>
+                <div class="bg-zinc-950 border border-gold-main/20 rounded-2xl p-6">
+                    <h4 class="text-xs font-black text-gold-main uppercase tracking-wider mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-check"></i> Com o Protocolo
+                    </h4>
+                    <ul class="space-y-3 text-[11px] text-zinc-300">
+                        <li class="solution-point">Sabe exatamente o que fazer nos primeiros 30 min do dia</li>
+                        <li class="solution-point">A IA ajusta suas missões conforme seu progresso real</li>
+                        <li class="solution-point">Ganha XP e sobe de patente — vício saudável</li>
+                        <li class="solution-point">Relatório mensal prova sua evolução com dados</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
 
-<section class="final-cta">
-<div class="container">
-<p class="final-cta-text">Você não precisa mudar tudo hoje.<br>Precisa apenas começar.</p>
-<a href="https://pay.sunize.com.br/KhpxkXvO" class="cta-button shimmer">COMEÇAR AGORA <i class="fas fa-arrow-right"></i></a>
-</div>
-</section>
+    <!-- HOW IT WORKS -->
+    <section class="py-24 px-4 bg-[#050506] relative">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="text-gold-main text-[9px] font-black uppercase tracking-[0.3em]">A Engenharia por trás</span>
+                <h2 class="text-2xl sm:text-4xl font-black italic uppercase text-white mt-2 mb-3">Como a Inteligência Artificial <br><span class="gold-text">muda o jogo</span></h2>
+            </div>
 
-<footer>
-<div class="footer-logo metallic-gold">PROTOCOLO ELITE SF</div>
-<p class="footer-tagline">Desenvolvimento pessoal • Organização • Metas • Missões • Evolução</p>
-<div class="footer-links">
-<a href="#">Termos de Uso</a>
-<a href="#">Política de Privacidade</a>
-<a href="#">Suporte</a>
-</div>
-<p class="footer-copy">&copy; 2026 PROTOCOLO ELITE SF. Todos os direitos reservados.</p>
-</footer>
+            <div class="grid md:grid-cols-2 gap-10 items-center">
+                <div class="order-2 md:order-1 glass-card-metallic p-6 sm:p-8" data-aos="fade-right">
+                    <div class="space-y-6">
+                        <div class="flex gap-4 items-start">
+                            <div class="w-10 h-10 rounded-xl bg-gold-main/10 border border-gold-main/40 flex items-center justify-center flex-shrink-0 text-gold-main font-black text-sm">1</div>
+                            <div>
+                                <h3 class="text-xs font-black text-white uppercase tracking-wider mb-1">Diagnóstico de 15 Dimensões</h3>
+                                <p class="text-[11px] text-zinc-400 leading-relaxed">Mapeamento do seu perfil psicológico único: disciplina, foco, energia e controle digital.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-start">
+                            <div class="w-10 h-10 rounded-xl bg-gold-main/10 border border-gold-main/40 flex items-center justify-center flex-shrink-0 text-gold-main font-black text-sm">2</div>
+                            <div>
+                                <h3 class="text-xs font-black text-white uppercase tracking-wider mb-1">Geração de Missões por IA</h3>
+                                <p class="text-[11px] text-zinc-400 leading-relaxed">O sistema cria 5 missões diárias sob medida para o seu momento e tempo disponível.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-start">
+                            <div class="w-10 h-10 rounded-xl bg-gold-main/10 border border-gold-main/40 flex items-center justify-center flex-shrink-0 text-gold-main font-black text-sm">3</div>
+                            <div>
+                                <h3 class="text-xs font-black text-white uppercase tracking-wider mb-1">Gamificação & Patentes</h3>
+                                <p class="text-[11px] text-zinc-400 leading-relaxed">Ganhe XP ao concluir tarefas, suba de Iniciante a Líder Elite e desbloqueie itens exclusivos.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-<div class="mobile-cta">
-<a href="https://pay.sunize.com.br/KhpxkXvO" class="shimmer">COMEÇAR AGORA <i class="fas fa-arrow-right"></i></a>
-</div>
+                <div class="order-1 md:order-2 flex justify-center" data-aos="fade-left">
+                    <div class="glass-card-metallic p-6 w-full max-w-sm text-center floating border border-gold-main/40">
+                        <div class="w-16 h-16 mx-auto rounded-full bg-gold-main/10 border border-gold-main flex items-center justify-center text-gold-main text-2xl mb-4 shadow-[0_0_20px_rgba(255,215,0,0.2)]">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                        <span class="text-[9px] text-gold-main uppercase tracking-[0.25em] font-black">Coaching Adaptativo</span>
+                        <h4 class="text-white text-base font-black uppercase tracking-wide mt-1">Protocolo Exclusivo</h4>
+                        <p class="text-[11px] text-zinc-400 mt-2 leading-relaxed">Nenhum outro usuário recebe as mesmas orientações que você. Tudo é calibrado para sua evolução real.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-<script>
-const canvas = document.getElementById('particles-canvas');
-const ctx = canvas.getContext('2d');
-let particles = [];
-let mouseX = 0, mouseY = 0;
+    <!-- CORE FEATURES -->
+    <section class="py-24 px-4 bg-[#030304] border-t border-white/5 relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="text-gold-main text-[9px] font-black uppercase tracking-[0.3em]">O Arsenal</span>
+                <h2 class="text-2xl sm:text-4xl font-black italic uppercase text-white mb-3 mt-2">O Seu Arsenal de <span class="gold-text">Alta Performance</span></h2>
+                <p class="text-zinc-500 text-xs uppercase tracking-widest font-bold">Tecnologia de ponta integrada diretamente no seu bolso.</p>
+            </div>
 
-function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-resizeCanvas();
-window.addEventListener('resize', resizeCanvas);
-window.addEventListener('mousemove', (e) => { mouseX = e.clientX; mouseY = e.clientY; });
+            <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
+                <div class="glass-card-metallic p-6 flex flex-col" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-10 h-10 rounded-xl bg-gold-main/10 border border-gold-main/30 flex items-center justify-center text-gold-main text-base mb-4">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <h3 class="text-xs font-black text-white uppercase tracking-wider mb-2">Os 8 Pilares Elite</h3>
+                    <p class="text-[11px] text-zinc-400 leading-relaxed flex-1">Mentalidade, Físico, Marketing, Networking, Finanças, Confiança, Relacionamento e Oratória.</p>
+                </div>
 
-class Particle {
-  constructor() {
-    this.x = Math.random() * canvas.width;
-    this.y = Math.random() * canvas.height;
-    this.size = Math.random() * 2 + 0.5;
-    this.speedX = (Math.random() - 0.5) * 0.3;
-    this.speedY = (Math.random() - 0.5) * 0.3;
-    this.opacity = Math.random() * 0.5 + 0.1;
-  }
-  update() {
-    this.x += this.speedX; this.y += this.speedY;
-    if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
-    if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
-    const dx = mouseX - this.x; const dy = mouseY - this.y;
-    const dist = Math.sqrt(dx*dx + dy*dy);
-    if (dist < 150) { this.x -= dx * 0.01; this.y -= dy * 0.01; }
-  }
-  draw() {
-    ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(212, 175, 55, ${this.opacity})`; ctx.fill();
-  }
-}
+                <div class="glass-card-metallic p-6 flex flex-col" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400 text-base mb-4">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <h3 class="text-xs font-black text-white uppercase tracking-wider mb-2">Mentor IA Contextual</h3>
+                    <p class="text-[11px] text-zinc-400 leading-relaxed flex-1">Um chat inteligente que conhece todo o seu histórico para ajustar sua rota e destravar seu foco.</p>
+                </div>
 
-for (let i = 0; i < 80; i++) particles.push(new Particle());
+                <div class="glass-card-metallic p-6 flex flex-col" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-base mb-4">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="text-xs font-black text-white uppercase tracking-wider mb-2">Sistema RESET Digital</h3>
+                    <p class="text-[11px] text-zinc-400 leading-relaxed flex-1">Botão de emergência para mapear gatilhos e recuperar sua atenção após momentos de distração.</p>
+                </div>
 
-function animateParticles() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  particles.forEach(p => { p.update(); p.draw(); });
-  for (let i = 0; i < particles.length; i++) {
-    for (let j = i + 1; j < particles.length; j++) {
-      const dx = particles[i].x - particles[j].x;
-      const dy = particles[i].y - particles[j].y;
-      const dist = Math.sqrt(dx*dx + dy*dy);
-      if (dist < 120) {
-        ctx.beginPath(); ctx.moveTo(particles[i].x, particles[i].y); ctx.lineTo(particles[j].x, particles[j].y);
-        ctx.strokeStyle = `rgba(212, 175, 55, ${0.1 * (1 - dist/120)})`; ctx.lineWidth = 0.5; ctx.stroke();
-      }
-    }
-  }
-  requestAnimationFrame(animateParticles);
-}
-animateParticles();
+                <div class="glass-card-metallic p-6 flex flex-col" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-base mb-4">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+                    <h3 class="text-xs font-black text-white uppercase tracking-wider mb-2">Modo Foco Imersivo</h3>
+                    <p class="text-[11px] text-zinc-400 leading-relaxed flex-1">Sessões de concentração com sons neurais (Lo-fi, Chuva, Lareira) e pausas inteligentes.</p>
+                </div>
 
-const navbar = document.getElementById('navbar');
-window.addEventListener('scroll', () => {
-  if (window.scrollY > 100) navbar.classList.add('scrolled');
-  else navbar.classList.remove('scrolled');
-});
+                <div class="glass-card-metallic p-6 flex flex-col" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 text-base mb-4">
+                        <i class="fa-solid fa-ranking-star"></i>
+                    </div>
+                    <h3 class="text-xs font-black text-white uppercase tracking-wider mb-2">Ranking & Patentes</h3>
+                    <p class="text-[11px] text-zinc-400 leading-relaxed flex-1">Acumule XP, personalize molduras e dispute posições no ranking global da comunidade.</p>
+                </div>
 
-gsap.registerPlugin(ScrollTrigger);
+                <div class="glass-card-metallic p-6 flex flex-col" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-10 h-10 rounded-xl bg-gold-main/10 border border-gold-main/30 flex items-center justify-center text-gold-main text-base mb-4">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <h3 class="text-xs font-black text-white uppercase tracking-wider mb-2">Relatório de Ascensão</h3>
+                    <p class="text-[11px] text-zinc-400 leading-relaxed flex-1">A cada 30 dias, gere um relatório detalhado comparando seu antes e depois real.</p>
+                </div>
+            </div>
 
-gsap.to('.hero-badge', { opacity: 1, y: 0, duration: 0.8, delay: 0.2 });
-gsap.to('.hero-title', { opacity: 1, y: 0, duration: 1, delay: 0.4 });
-gsap.to('.hero-headline', { opacity: 1, y: 0, duration: 0.8, delay: 0.6 });
-gsap.to('.hero-subheadline', { opacity: 1, y: 0, duration: 0.8, delay: 0.8 });
-gsap.to('.hero-cta', { opacity: 1, y: 0, duration: 0.8, delay: 1 });
-gsap.to('.hero-security', { opacity: 1, y: 0, duration: 0.6, delay: 1.2 });
-gsap.to('.hero-visual', { opacity: 1, y: 0, duration: 1, delay: 1.4 });
+            <div class="mt-12 text-center" data-aos="zoom-in">
+                <a href="https://pay.sunize.com.br/MActKQPP" target="_blank" class="btn-gold inline-block w-full sm:w-auto px-10 py-4 text-xs sm:text-sm tracking-wider">
+                    Desbloquear o Arsenal Agora
+                </a>
+            </div>
+        </div>
+    </section>
 
-gsap.utils.toArray('.problem-card').forEach((card, i) => {
-  gsap.to(card, { scrollTrigger: { trigger: card, start: 'top 85%', toggleActions: 'play none none none' }, opacity: 1, y: 0, duration: 0.6, delay: i * 0.1 });
-});
-gsap.utils.toArray('.solution-card').forEach((card, i) => {
-  gsap.to(card, { scrollTrigger: { trigger: card, start: 'top 85%' }, opacity: 1, y: 0, duration: 0.6, delay: i * 0.1 });
-});
-gsap.utils.toArray('.step').forEach((step, i) => {
-  gsap.to(step, { scrollTrigger: { trigger: step, start: 'top 85%' }, opacity: 1, y: 0, duration: 0.6, delay: i * 0.15 });
-});
-gsap.utils.toArray('.app-card').forEach((card, i) => {
-  gsap.to(card, { scrollTrigger: { trigger: card, start: 'top 85%' }, opacity: 1, y: 0, duration: 0.5, delay: i * 0.08 });
-});
-gsap.utils.toArray('.for-who-card').forEach((card, i) => {
-  gsap.to(card, { scrollTrigger: { trigger: card, start: 'top 85%' }, opacity: 1, y: 0, duration: 0.5, delay: i * 0.1 });
-});
-gsap.utils.toArray('.transformation-item').forEach((item, i) => {
-  gsap.to(item, { scrollTrigger: { trigger: item, start: 'top 80%' }, opacity: 1, x: 0, duration: 0.8, delay: i * 0.2 });
-});
-gsap.utils.toArray('.faq-item').forEach((item, i) => {
-  gsap.to(item, { scrollTrigger: { trigger: item, start: 'top 90%' }, opacity: 1, y: 0, duration: 0.5, delay: i * 0.1 });
-});
+    <!-- TESTIMONIALS -->
+    <section class="py-20 px-4 bg-[#050506] border-t border-white/5">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <span class="text-gold-main text-[9px] font-black uppercase tracking-[0.3em]">Resultados Reais</span>
+                <h2 class="text-2xl sm:text-3xl font-black italic uppercase text-white mt-2 mb-3">Quem entrou, <span class="gold-text">não voltou atrás</span></h2>
+                <p class="text-zinc-500 text-xs uppercase tracking-widest font-bold">Depoimentos da turma de validação</p>
+            </div>
 
-document.querySelectorAll('.faq-question').forEach(q => {
-  q.addEventListener('click', () => {
-    const item = q.parentElement;
-    const isActive = item.classList.contains('active');
-    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
-    if (!isActive) item.classList.add('active');
-  });
-});
-</script>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="social-proof-avatar">JD</div>
+                        <div>
+                            <p class="text-[11px] text-white font-black uppercase">João D.</p>
+                            <p class="text-[9px] text-zinc-500 uppercase tracking-wider">Empreendedor, 28 anos</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-0.5 mb-2">
+                        <i class="fa-solid fa-star text-gold-main text-[10px]"></i>
+                        <i class="fa-solid fa-star text-gold-main text-[10px]"></i>
+                        <i class="fa-solid fa-star text-gold-main text-[10px]"></i>
+                        <i class="fa-solid fa-star text-gold-main text-[10px]"></i>
+                        <i class="fa-solid fa-star text-gold-main text-[10px]"></i>
+                    </div>
+                    <p class="text-[11px] text-zinc-400 leading-relaxed">"Em 15 dias minha produtividade triplicou. A IA entende que eu trabalho em turnos e adapta as missões perfeitamente."</p>
+                </div>
+
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="social-proof-avatar">MR</div>
+                        <div>
+                            <p class="text-[11px] text-white font-black uppercase">Maria R.</p>
+                            <p class="text-[9px] text-zinc-500 uppercase tracking-wider">Estudante de Medicina, 24 anos</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-0.5 mb-2">
+                        <i class="fa-solid fa-star text-gold-main text-[10px]"></i>
+                        <i class="fa-solid fa-star text-gold-main text-[10px]"></i>
+                        <i class="fa-solid fa-star text-gold-main text-[10px]"></i>
+                        <i class="fa-solid fa-star text-gold-main text-[10px]"></i>
+                        <i class="fa-solid fa-star text-gold-main text-[10px]"></i>
+                    </div>
+                    <p class="text-[11px] text-zinc-400 leading-relaxed">"Finalmente parei de procrastinar. O sistema RESET salvou meus estudos nos dias que eu queria desistir."</p>
+                </div>
+
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="social-proof-avatar">LF</div>
+                        <div>
+                            <p class="text-[11px] text-white font-black uppercase">Lucas F.</p>
+                            <p class="text-[9px] text-zinc-500 uppercase tracking-wider">Desenvolvedor, 31 anos</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-0.5 mb-2">
+                        <i class="fa-solid fa-star text-gold-main text-[10px]"></i>
+                        <i class="fa-solid fa-star text-gold-main text-[10px]"></i>
+                        <i class="fa-solid fa-star text-gold-main text-[10px]"></i>
+                        <i class="fa-solid fa-star text-gold-main text-[10px]"></i>
+                        <i class="fa-solid fa-star text-gold-main text-[10px]"></i>
+                    </div>
+                    <p class="text-[11px] text-zinc-400 leading-relaxed">"O melhor investimento que fiz em mim. O relatório de 30 dias mostrou dados que eu nunca tinha visto sobre meus hábitos."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- URGENCY SECTION -->
+    <section class="py-16 px-4 urgency-stripe border-t border-red-500/10">
+        <div class="max-w-3xl mx-auto text-center" data-aos="fade-up">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-red-500/40 bg-red-950/40 backdrop-blur-sm mb-6">
+                <span class="relative flex h-2.5 w-2.5">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
+                </span>
+                <span class="text-[10px] font-black uppercase tracking-[0.2em] text-red-400">Alerta de Escassez</span>
+            </div>
+
+            <h2 class="text-2xl sm:text-4xl font-black italic uppercase text-white mb-4">
+                Depois dessas <span class="text-red-500">7 vagas</span>,<br>o preço sobe para <span class="line-through text-zinc-600">R$ 27/mês</span>
+            </h2>
+
+            <p class="text-zinc-400 text-xs sm:text-sm max-w-xl mx-auto mb-8 leading-relaxed font-semibold uppercase tracking-wider">
+                A turma de validação é a única chance de entrar pelo menor preço da história do Protocolo. Não haverá exceções.
+            </p>
+
+            <div class="grid grid-cols-3 gap-4 max-w-md mx-auto mb-8">
+                <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-4 text-center">
+                    <p class="text-2xl font-black text-white" id="countdown-h">00</p>
+                    <p class="text-[9px] text-zinc-500 uppercase tracking-wider font-bold">Horas</p>
+                </div>
+                <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-4 text-center">
+                    <p class="text-2xl font-black text-white" id="countdown-m">00</p>
+                    <p class="text-[9px] text-zinc-500 uppercase tracking-wider font-bold">Minutos</p>
+                </div>
+                <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-4 text-center">
+                    <p class="text-2xl font-black text-red-400" id="countdown-s">00</p>
+                    <p class="text-[9px] text-zinc-500 uppercase tracking-wider font-bold">Segundos</p>
+                </div>
+            </div>
+
+            <a href="https://pay.sunize.com.br/MActKQPP" target="_blank" class="btn-gold inline-block w-full sm:w-auto px-10 py-4 text-sm tracking-wider">
+                Garantir Minha Vaga Antes do Preço Subir
+            </a>
+        </div>
+    </section>
+
+    <!-- OFFER / PRICING -->
+    <section id="pricing" class="py-24 px-4 bg-[#050506] border-t border-gold-dark/20 relative">
+        <div class="max-w-3xl mx-auto relative z-10" data-aos="fade-up">
+            <div class="gradient-border p-1">
+                <div class="bg-[#0a0a0c] rounded-2xl p-6 sm:p-10 text-center relative overflow-hidden">
+                    <div class="absolute top-4 right-4 badge-glow">
+                        <span class="inline-block text-[9px] font-black uppercase tracking-[0.2em] text-black bg-gold-main px-3 py-1 rounded-full">-48% OFF</span>
+                    </div>
+
+                    <span class="inline-block text-[9px] font-black uppercase tracking-[0.3em] text-red-400 bg-red-950/60 border border-red-500/40 rounded-full px-4 py-1.5 mb-4">Preço de Validação: 93% das Vagas Preenchidas</span>
+                    <h2 class="text-2xl sm:text-4xl font-black italic uppercase text-white mb-2">Ative Seu <span class="gold-text">Protocolo</span></h2>
+                    <p class="text-zinc-400 text-xs uppercase tracking-widest font-bold mb-6">Evolução pessoal sem atalhos e sem desculpas</p>
+
+                    <div class="max-w-md mx-auto bg-black/80 border border-zinc-800 p-4 rounded-xl mb-8 text-left scarcity-bar">
+                        <div class="flex justify-between items-center text-[10px] font-black uppercase tracking-wider mb-2">
+                            <span class="text-zinc-400">Turma de Validação</span>
+                            <span class="text-gold-main">93 / 100 Vagas Ocupadas</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-zinc-900 rounded-full overflow-hidden border border-zinc-800">
+                            <div class="h-full bg-gradient-to-r from-gold-dark via-gold-main to-gold-light w-[93%] rounded-full animate-pulse"></div>
+                        </div>
+                        <p class="text-[9px] text-red-400 mt-2 font-bold uppercase tracking-wider text-center">
+                            <i class="fa-solid fa-triangle-exclamation"></i> Últimas 7 vagas — quando acabar, o preço volta para R$ 27/mês
+                        </p>
+                    </div>
+
+                    <div class="bg-black/60 p-6 rounded-xl border border-zinc-800 mb-8 text-left space-y-3">
+                        <div class="flex items-center gap-3 text-xs text-zinc-300 font-bold uppercase">
+                            <i class="fa-solid fa-check text-gold-main"></i> Diagnóstico comportamental de 15 dimensões
+                        </div>
+                        <div class="flex items-center gap-3 text-xs text-zinc-300 font-bold uppercase">
+                            <i class="fa-solid fa-check text-gold-main"></i> Missões diárias personalizadas por IA (30 dias)
+                        </div>
+                        <div class="flex items-center gap-3 text-xs text-zinc-300 font-bold uppercase">
+                            <i class="fa-solid fa-check text-gold-main"></i> Acesso ilimitado ao Mentor Elite Contextual
+                        </div>
+                        <div class="flex items-center gap-3 text-xs text-zinc-300 font-bold uppercase">
+                            <i class="fa-solid fa-check text-gold-main"></i> Gamificação completa, patentes e ranking
+                        </div>
+                        <div class="flex items-center gap-3 text-xs text-zinc-300 font-bold uppercase">
+                            <i class="fa-solid fa-check text-gold-main"></i> Sistema RESET e Modo Foco Imersivo
+                        </div>
+                        <div class="flex items-center gap-3 text-xs text-gold-main font-black uppercase border-t border-zinc-800 pt-3 mt-3">
+                            <i class="fa-solid fa-gift"></i> BÔNUS: Relatório de Ascensão mensal grátis
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <p class="text-zinc-600 line-through text-xs font-bold uppercase mb-1">De R$ 27,00</p>
+                        <p class="text-zinc-400 text-[10px] uppercase tracking-widest mb-1">Preço especial de validação (por tempo limitado)</p>
+                        <div class="flex items-start justify-center gap-1">
+                            <span class="text-gold-main font-bold mt-1 text-sm">R$</span>
+                            <span class="text-5xl sm:text-6xl font-black text-white tracking-tighter price-tag">14</span>
+                            <span class="text-zinc-500 font-bold self-end mb-2 text-xs">/mês</span>
+                        </div>
+                        <p class="text-[10px] text-zinc-500 mt-2">Menos de R$ 0,50 por dia — menos que um cafezinho</p>
+                    </div>
+
+                    <a href="https://pay.sunize.com.br/MActKQPP" target="_blank" class="btn-gold w-full block py-4 text-center text-xs sm:text-sm tracking-wider mb-3">
+                        GARANTIR MINHA VAGA POR R$ 14 (<span id="btn-vagas">7</span> RESTANTES)
+                    </a>
+                    <p class="text-[9px] text-zinc-500 uppercase tracking-widest text-center">Cancele quando quiser com 1 clique</p>
+                </div>
+            </div>
+
+            <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 text-center sm:text-left bg-zinc-950 p-5 rounded-xl border border-zinc-900" data-aos="fade-up" data-aos-delay="200">
+                <div class="w-12 h-12 rounded-full bg-gold-main/10 flex items-center justify-center text-gold-main text-xl flex-shrink-0 border border-gold-main/30">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div>
+                    <h4 class="text-white text-xs font-black uppercase mb-1 tracking-wider">Risco Zero: Teste por 7 Dias</h4>
+                    <p class="text-zinc-400 text-[11px] leading-relaxed">Se você não sentir uma mudança real na sua rotina e disciplina, devolvemos 100% do seu dinheiro. Sem perguntas, sem burocracia.</p>
+                </div>
+            </div>
+
+            <div class="mt-6 flex flex-wrap items-center justify-center gap-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="flex items-center gap-2 text-[9px] text-zinc-600 uppercase tracking-widest font-bold">
+                    <i class="fa-solid fa-lock text-zinc-700"></i> Pagamento Seguro
+                </div>
+                <div class="flex items-center gap-2 text-[9px] text-zinc-600 uppercase tracking-widest font-bold">
+                    <i class="fa-solid fa-rotate-left text-zinc-700"></i> Cancelamento Imediato
+                </div>
+                <div class="flex items-center gap-2 text-[9px] text-zinc-600 uppercase tracking-widest font-bold">
+                    <i class="fa-solid fa-headset text-zinc-700"></i> Suporte 24h
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="py-20 px-4 bg-[#030304] border-t border-white/5">
+        <div class="max-w-3xl mx-auto text-center" data-aos="fade-up">
+            <h2 class="text-2xl sm:text-4xl font-black italic uppercase text-white mb-4">
+                A pergunta não é se você vai evoluir.<br>
+                É <span class="gold-text">quando</span>.
+            </h2>
+            <p class="text-zinc-400 text-xs sm:text-sm max-w-xl mx-auto mb-8 leading-relaxed font-semibold uppercase tracking-wider">
+                Daqui a 30 dias, você pode estar olhando para trás e agradecendo a decisão que tomou hoje. Ou pode estar no mesmo lugar, com as mesmas desculpas.
+            </p>
+            <a href="https://pay.sunize.com.br/MActKQPP" target="_blank" class="btn-gold inline-block w-full sm:w-auto px-12 py-5 text-sm tracking-wider">
+                Começar Minha Evolução Agora — R$ 14/mês
+            </a>
+            <p class="text-zinc-600 text-[10px] mt-4 font-bold flex items-center justify-center gap-2 uppercase tracking-widest">
+                <i class="fa-solid fa-shield-halved text-gold-main"></i> 7 dias de garantia incondicional
+            </p>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-20 px-4 bg-[#030304] border-t border-white/5">
+        <div class="max-w-2xl mx-auto" data-aos="fade-up">
+            <div class="text-center mb-10">
+                <h2 class="text-xl sm:text-2xl font-black italic uppercase text-white">Dúvidas Frequentes</h2>
+            </div>
+
+            <div class="space-y-3">
+                <details class="group bg-zinc-950 border border-zinc-900 rounded-xl overflow-hidden [&_summary::-webkit-details-marker]:hidden">
+                    <summary class="flex cursor-pointer items-center justify-between gap-1.5 p-4 text-white font-black uppercase text-xs">
+                        Como acesso o aplicativo após a compra?
+                        <span class="shrink-0 transition duration-300 group-open:-rotate-180 text-gold-main text-xs">
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </span>
+                    </summary>
+                    <div class="px-4 pb-4 text-zinc-400 text-[11px] leading-relaxed border-t border-zinc-900 pt-3">
+                        Você recebe seu acesso e instruções por e-mail imediatamente após a confirmação do pagamento. O app funciona direto no navegador do celular (PWA), podendo ser adicionado à tela inicial.
+                    </div>
+                </details>
+
+                <details class="group bg-zinc-950 border border-zinc-900 rounded-xl overflow-hidden [&_summary::-webkit-details-marker]:hidden">
+                    <summary class="flex cursor-pointer items-center justify-between gap-1.5 p-4 text-white font-black uppercase text-xs">
+                        As missões são iguais para todos?
+                        <span class="shrink-0 transition duration-300 group-open:-rotate-180 text-gold-main text-xs">
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </span>
+                    </summary>
+                    <div class="px-4 pb-4 text-zinc-400 text-[11px] leading-relaxed border-t border-zinc-900 pt-3">
+                        Não. O algoritmo de IA analisa suas respostas no diagnóstico comportamental inicial e cria missões customizadas especificamente para o seu nível e sua rotina.
+                    </div>
+                </details>
+
+                <details class="group bg-zinc-950 border border-zinc-900 rounded-xl overflow-hidden [&_summary::-webkit-details-marker]:hidden">
+                    <summary class="flex cursor-pointer items-center justify-between gap-1.5 p-4 text-white font-black uppercase text-xs">
+                        Posso cancelar quando quiser?
+                        <span class="shrink-0 transition duration-300 group-open:-rotate-180 text-gold-main text-xs">
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </span>
+                    </summary>
+                    <div class="px-4 pb-4 text-zinc-400 text-[11px] leading-relaxed border-t border-zinc-900 pt-3">
+                        Sim. A assinatura é mensal e você tem total liberdade para cancelar a qualquer momento diretamente pelo suporte ou painel de controle.
+                    </div>
+                </details>
+
+                <details class="group bg-zinc-950 border border-zinc-900 rounded-xl overflow-hidden [&_summary::-webkit-details-marker]:hidden">
+                    <summary class="flex cursor-pointer items-center justify-between gap-1.5 p-4 text-white font-black uppercase text-xs">
+                        E se eu não gostar? Tem garantia?
+                        <span class="shrink-0 transition duration-300 group-open:-rotate-180 text-gold-main text-xs">
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </span>
+                    </summary>
+                    <div class="px-4 pb-4 text-zinc-400 text-[11px] leading-relaxed border-t border-zinc-900 pt-3">
+                        Com certeza. Você tem 7 dias de garantia incondicional. Se não sentir diferença real na sua rotina, devolvemos 100% do valor sem perguntas e sem burocracia.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#050506] border-t border-white/5 py-8 px-4 text-center pb-24">
+        <h2 class="text-sm font-black italic gold-text uppercase mb-3">Protocolo ELITE SF</h2>
+        <p class="text-zinc-600 text-[10px] mb-4 max-w-sm mx-auto">
+            Desenvolvimento pessoal baseado em coaching digital adaptativo com inteligência artificial.
+        </p>
+        <p class="text-zinc-700 text-[9px] uppercase tracking-widest font-bold">
+            © 2026 Protocolo Elite SF. Todos os direitos reservados.
+        </p>
+    </footer>
+
+    <script>
+        AOS.init({ duration: 800, once: true, offset: 50 });
+
+        const stickyCta = document.getElementById('sticky-cta');
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            if (currentScroll > 600 && currentScroll > lastScroll) {
+                stickyCta.classList.add('visible');
+            } else if (currentScroll < 300) {
+                stickyCta.classList.remove('visible');
+            }
+            lastScroll = currentScroll;
+        });
+
+        function updateCountdown() {
+            const now = new Date();
+            const endOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
+            const diff = endOfDay - now;
+            const h = Math.floor(diff / (1000 * 60 * 60));
+            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((diff % (1000 * 60)) / 1000);
+            document.getElementById('countdown-h').textContent = String(h).padStart(2, '0');
+            document.getElementById('countdown-m').textContent = String(m).padStart(2, '0');
+            document.getElementById('countdown-s').textContent = String(s).padStart(2, '0');
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
 </body>
 </html>
